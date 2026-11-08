@@ -22213,5 +22213,29 @@
     "stance": "Orthodox",
     "dob": "1997-12-23",
     "debut_date": "2026-10-31"
+  },
+  "Marcos Degli": {
+    "height_cm": 168,
+    "weight_lbs": 125,
+    "reach_cm": 170,
+    "stance": "Orthodox",
+    "dob": "2000-05-13",
+    "debut_date": "2026-11-07"
+  },
+  "Gabriel Lorenco": {
+    "height_cm": 188,
+    "weight_lbs": 229,
+    "reach_cm": 193,
+    "stance": "Orthodox",
+    "dob": "1999-09-30",
+    "debut_date": "2026-11-07"
+  },
+  "Carlos Calderon": {
+    "height_cm": 175,
+    "weight_lbs": 145,
+    "reach_cm": 180,
+    "stance": "Switch",
+    "dob": "1996-02-10",
+    "debut_date": "2026-11-07"
   }
 }

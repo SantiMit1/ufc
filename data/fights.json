@@ -921228,5 +921228,1447 @@
     "fighter_1_reach_cm": 170,
     "fighter_2_height_cm": 170,
     "fighter_2_reach_cm": 170
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Heavyweight",
+    "fighter_1": "Johnny Walker",
+    "fighter_2": "Waldo Cortes Acosta",
+    "winner": "Johnny Walker",
+    "method": "KO/TKOPunch",
+    "round": 3,
+    "time": "2:27",
+    "referee": "Jason Herzog",
+    "fight_url": "http://ufcstats.com/fight-details/4e6c304705f82ce0",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 51,
+        "attempted": 77
+      },
+      "total_strikes": {
+        "landed": 61,
+        "attempted": 87
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 9,
+      "head": {
+        "landed": 17,
+        "attempted": 42
+      },
+      "body": {
+        "landed": 11,
+        "attempted": 12
+      },
+      "leg": {
+        "landed": 23,
+        "attempted": 23
+      },
+      "distance": {
+        "landed": 45,
+        "attempted": 68
+      },
+      "clinch": {
+        "landed": 5,
+        "attempted": 8
+      },
+      "ground": {
+        "landed": 1,
+        "attempted": 1
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 40,
+        "attempted": 89
+      },
+      "total_strikes": {
+        "landed": 67,
+        "attempted": 117
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 264,
+      "head": {
+        "landed": 36,
+        "attempted": 85
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "leg": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "distance": {
+        "landed": 28,
+        "attempted": 71
+      },
+      "clinch": {
+        "landed": 10,
+        "attempted": 15
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 3
+      }
+    },
+    "fighter_1_age": 34,
+    "fighter_2_age": 35,
+    "fighter_1_height_cm": 198,
+    "fighter_1_reach_cm": 208,
+    "fighter_2_height_cm": 193,
+    "fighter_2_reach_cm": 198
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Women's Strawweight",
+    "fighter_1": "Tatiana Suarez",
+    "fighter_2": "Virna Jandiroba",
+    "winner": "Tatiana Suarez",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Keith Peterson",
+    "fight_url": "http://ufcstats.com/fight-details/588347615984ec29",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 28,
+        "attempted": 56
+      },
+      "total_strikes": {
+        "landed": 98,
+        "attempted": 135
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 8
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 552,
+      "head": {
+        "landed": 12,
+        "attempted": 32
+      },
+      "body": {
+        "landed": 16,
+        "attempted": 24
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 13,
+        "attempted": 38
+      },
+      "clinch": {
+        "landed": 12,
+        "attempted": 13
+      },
+      "ground": {
+        "landed": 3,
+        "attempted": 5
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 17,
+        "attempted": 45
+      },
+      "total_strikes": {
+        "landed": 45,
+        "attempted": 74
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 5
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 6,
+      "head": {
+        "landed": 12,
+        "attempted": 34
+      },
+      "body": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "leg": {
+        "landed": 1,
+        "attempted": 7
+      },
+      "distance": {
+        "landed": 7,
+        "attempted": 31
+      },
+      "clinch": {
+        "landed": 10,
+        "attempted": 14
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 35,
+    "fighter_2_age": 38,
+    "fighter_1_height_cm": 165,
+    "fighter_1_reach_cm": 168,
+    "fighter_2_height_cm": 160,
+    "fighter_2_reach_cm": 163
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Bantamweight",
+    "fighter_1": "Elijah Smith",
+    "fighter_2": "Davey Grant",
+    "winner": "Elijah Smith",
+    "method": "KO/TKOPunches",
+    "round": 1,
+    "time": "1:00",
+    "referee": "Herb Dean",
+    "fight_url": "http://ufcstats.com/fight-details/1f9c3310eeb1fb93",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 11,
+        "attempted": 18
+      },
+      "total_strikes": {
+        "landed": 11,
+        "attempted": 18
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 3,
+      "head": {
+        "landed": 10,
+        "attempted": 15
+      },
+      "body": {
+        "landed": 1,
+        "attempted": 3
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 9,
+        "attempted": 16
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 2
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 8,
+        "attempted": 10
+      },
+      "total_strikes": {
+        "landed": 8,
+        "attempted": 10
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 2,
+        "attempted": 3
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 7
+      },
+      "distance": {
+        "landed": 8,
+        "attempted": 10
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 24,
+    "fighter_2_age": 40,
+    "fighter_1_height_cm": 175,
+    "fighter_1_reach_cm": 180,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 175
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Light Heavyweight",
+    "fighter_1": "Lucas Fernando",
+    "fighter_2": "Billy Elekana",
+    "winner": "Lucas Fernando",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Chris Tognoni",
+    "fight_url": "http://ufcstats.com/fight-details/1955773d3e42a616",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 64,
+        "attempted": 106
+      },
+      "total_strikes": {
+        "landed": 92,
+        "attempted": 139
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 171,
+      "head": {
+        "landed": 26,
+        "attempted": 64
+      },
+      "body": {
+        "landed": 32,
+        "attempted": 36
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 6
+      },
+      "distance": {
+        "landed": 44,
+        "attempted": 79
+      },
+      "clinch": {
+        "landed": 20,
+        "attempted": 27
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 20,
+        "attempted": 39
+      },
+      "total_strikes": {
+        "landed": 39,
+        "attempted": 65
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 3
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 359,
+      "head": {
+        "landed": 19,
+        "attempted": 38
+      },
+      "body": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 10,
+        "attempted": 28
+      },
+      "clinch": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "ground": {
+        "landed": 7,
+        "attempted": 8
+      }
+    },
+    "fighter_1_age": 29,
+    "fighter_2_age": 31,
+    "fighter_1_height_cm": 190,
+    "fighter_1_reach_cm": 203,
+    "fighter_2_height_cm": 190,
+    "fighter_2_reach_cm": 196
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Women's Bantamweight",
+    "fighter_1": "Nina Milosevic",
+    "fighter_2": "Priscila Cachoeira",
+    "winner": "Nina Milosevic",
+    "method": "KO/TKOElbows",
+    "round": 2,
+    "time": "3:40",
+    "referee": "Jason Herzog",
+    "fight_url": "http://ufcstats.com/fight-details/d5bb4cadca484a31",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 45,
+        "attempted": 73
+      },
+      "total_strikes": {
+        "landed": 162,
+        "attempted": 214
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 8
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 389,
+      "head": {
+        "landed": 38,
+        "attempted": 63
+      },
+      "body": {
+        "landed": 7,
+        "attempted": 10
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 21,
+        "attempted": 36
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "ground": {
+        "landed": 23,
+        "attempted": 36
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 11,
+        "attempted": 38
+      },
+      "total_strikes": {
+        "landed": 15,
+        "attempted": 46
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 7,
+        "attempted": 34
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "leg": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "distance": {
+        "landed": 11,
+        "attempted": 38
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 30,
+    "fighter_2_age": 38,
+    "fighter_1_height_cm": 165,
+    "fighter_1_reach_cm": 170,
+    "fighter_2_height_cm": 170,
+    "fighter_2_reach_cm": 165
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Flyweight",
+    "fighter_1": "Mitch Raposo",
+    "fighter_2": "Marcos Degli",
+    "winner": "Mitch Raposo",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Keith Peterson",
+    "fight_url": "http://ufcstats.com/fight-details/beda278798850354",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 71,
+        "attempted": 197
+      },
+      "total_strikes": {
+        "landed": 72,
+        "attempted": 198
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 5,
+      "head": {
+        "landed": 41,
+        "attempted": 161
+      },
+      "body": {
+        "landed": 23,
+        "attempted": 27
+      },
+      "leg": {
+        "landed": 7,
+        "attempted": 9
+      },
+      "distance": {
+        "landed": 71,
+        "attempted": 197
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 48,
+        "attempted": 137
+      },
+      "total_strikes": {
+        "landed": 54,
+        "attempted": 143
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 2
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 27,
+      "head": {
+        "landed": 33,
+        "attempted": 116
+      },
+      "body": {
+        "landed": 5,
+        "attempted": 8
+      },
+      "leg": {
+        "landed": 10,
+        "attempted": 13
+      },
+      "distance": {
+        "landed": 48,
+        "attempted": 137
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 28,
+    "fighter_2_age": 26,
+    "fighter_1_height_cm": 165,
+    "fighter_1_reach_cm": 163,
+    "fighter_2_height_cm": 168,
+    "fighter_2_reach_cm": 170
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Featherweight",
+    "fighter_1": "Ollie Schmid",
+    "fighter_2": "Keiichiro Nakamura",
+    "winner": "Ollie Schmid",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Herb Dean",
+    "fight_url": "http://ufcstats.com/fight-details/85d62e821823ba69",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 71,
+        "attempted": 165
+      },
+      "total_strikes": {
+        "landed": 72,
+        "attempted": 166
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 6
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 23,
+      "head": {
+        "landed": 45,
+        "attempted": 134
+      },
+      "body": {
+        "landed": 25,
+        "attempted": 30
+      },
+      "leg": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "distance": {
+        "landed": 67,
+        "attempted": 157
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 8
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 94,
+        "attempted": 189
+      },
+      "total_strikes": {
+        "landed": 101,
+        "attempted": 198
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 17,
+      "head": {
+        "landed": 49,
+        "attempted": 121
+      },
+      "body": {
+        "landed": 18,
+        "attempted": 37
+      },
+      "leg": {
+        "landed": 27,
+        "attempted": 31
+      },
+      "distance": {
+        "landed": 78,
+        "attempted": 167
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 9
+      },
+      "ground": {
+        "landed": 12,
+        "attempted": 13
+      }
+    },
+    "fighter_1_age": 25,
+    "fighter_2_age": 27,
+    "fighter_1_height_cm": 183,
+    "fighter_1_reach_cm": 180,
+    "fighter_2_height_cm": 178,
+    "fighter_2_reach_cm": 178
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Heavyweight",
+    "fighter_1": "Thomas Petersen",
+    "fighter_2": "Gabriel Lorenco",
+    "winner": "Thomas Petersen",
+    "method": "KO/TKOPunches",
+    "round": 3,
+    "time": "4:47",
+    "referee": "Chris Tognoni",
+    "fight_url": "http://ufcstats.com/fight-details/a21a21810258623e",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 57,
+        "attempted": 80
+      },
+      "total_strikes": {
+        "landed": 130,
+        "attempted": 170
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 418,
+      "head": {
+        "landed": 57,
+        "attempted": 80
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 11,
+        "attempted": 22
+      },
+      "clinch": {
+        "landed": 5,
+        "attempted": 10
+      },
+      "ground": {
+        "landed": 41,
+        "attempted": 48
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 53,
+        "attempted": 89
+      },
+      "total_strikes": {
+        "landed": 97,
+        "attempted": 139
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 1,
+      "control_time_seconds": 121,
+      "head": {
+        "landed": 31,
+        "attempted": 59
+      },
+      "body": {
+        "landed": 16,
+        "attempted": 22
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 8
+      },
+      "distance": {
+        "landed": 17,
+        "attempted": 37
+      },
+      "clinch": {
+        "landed": 32,
+        "attempted": 47
+      },
+      "ground": {
+        "landed": 4,
+        "attempted": 5
+      }
+    },
+    "fighter_1_age": 31,
+    "fighter_2_age": 27,
+    "fighter_1_height_cm": 185,
+    "fighter_1_reach_cm": 188,
+    "fighter_2_height_cm": 188,
+    "fighter_2_reach_cm": 193
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Women's Flyweight",
+    "fighter_1": "Karine Silva",
+    "fighter_2": "Gabriella Fernandes",
+    "winner": "Karine Silva",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Jason Herzog",
+    "fight_url": "http://ufcstats.com/fight-details/1452e906a169875d",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 52,
+        "attempted": 103
+      },
+      "total_strikes": {
+        "landed": 159,
+        "attempted": 211
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 2
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 126,
+      "head": {
+        "landed": 26,
+        "attempted": 74
+      },
+      "body": {
+        "landed": 22,
+        "attempted": 25
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 32,
+        "attempted": 79
+      },
+      "clinch": {
+        "landed": 20,
+        "attempted": 22
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 2
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 44,
+        "attempted": 99
+      },
+      "total_strikes": {
+        "landed": 69,
+        "attempted": 129
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 369,
+      "head": {
+        "landed": 14,
+        "attempted": 66
+      },
+      "body": {
+        "landed": 26,
+        "attempted": 29
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 19,
+        "attempted": 68
+      },
+      "clinch": {
+        "landed": 25,
+        "attempted": 31
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 32,
+    "fighter_2_age": 33,
+    "fighter_1_height_cm": 165,
+    "fighter_1_reach_cm": 170,
+    "fighter_2_height_cm": 168,
+    "fighter_2_reach_cm": 168
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Featherweight",
+    "fighter_1": "Murtazali Magomedov",
+    "fighter_2": "Jose Delano",
+    "winner": "Murtazali Magomedov",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Keith Peterson",
+    "fight_url": "http://ufcstats.com/fight-details/9f33576489a0370c",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 43,
+        "attempted": 93
+      },
+      "total_strikes": {
+        "landed": 63,
+        "attempted": 116
+      },
+      "takedowns": {
+        "landed": 4,
+        "attempted": 8
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 270,
+      "head": {
+        "landed": 27,
+        "attempted": 72
+      },
+      "body": {
+        "landed": 11,
+        "attempted": 15
+      },
+      "leg": {
+        "landed": 5,
+        "attempted": 6
+      },
+      "distance": {
+        "landed": 25,
+        "attempted": 71
+      },
+      "clinch": {
+        "landed": 8,
+        "attempted": 9
+      },
+      "ground": {
+        "landed": 10,
+        "attempted": 13
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 86,
+        "attempted": 178
+      },
+      "total_strikes": {
+        "landed": 102,
+        "attempted": 196
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 27,
+      "head": {
+        "landed": 44,
+        "attempted": 132
+      },
+      "body": {
+        "landed": 17,
+        "attempted": 21
+      },
+      "leg": {
+        "landed": 25,
+        "attempted": 25
+      },
+      "distance": {
+        "landed": 68,
+        "attempted": 154
+      },
+      "clinch": {
+        "landed": 18,
+        "attempted": 24
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 27,
+    "fighter_2_age": 30,
+    "fighter_1_height_cm": 175,
+    "fighter_1_reach_cm": 178,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 178
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Featherweight",
+    "fighter_1": "Austin Bashi",
+    "fighter_2": "Carlos Calderon",
+    "winner": "Austin Bashi",
+    "method": "SUBRear Naked Choke",
+    "round": 1,
+    "time": "1:07",
+    "referee": "Herb Dean",
+    "fight_url": "http://ufcstats.com/fight-details/397399a62874a00e",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 2,
+        "attempted": 6
+      },
+      "total_strikes": {
+        "landed": 3,
+        "attempted": 8
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 40,
+      "head": {
+        "landed": 1,
+        "attempted": 5
+      },
+      "body": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 2,
+        "attempted": 6
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 1,
+        "attempted": 6
+      },
+      "total_strikes": {
+        "landed": 1,
+        "attempted": 6
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 1,
+        "attempted": 6
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 1,
+        "attempted": 6
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 25,
+    "fighter_2_age": 30,
+    "fighter_1_height_cm": 168,
+    "fighter_1_reach_cm": 178,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 180
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Middleweight",
+    "fighter_1": "Andre Petroski",
+    "fighter_2": "Mantas Kondratavicius",
+    "winner": "Andre Petroski",
+    "method": "KO/TKOPunches",
+    "round": 2,
+    "time": "4:39",
+    "referee": "Chris Tognoni",
+    "fight_url": "http://ufcstats.com/fight-details/869c3394cadfb23c",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 56,
+        "attempted": 84
+      },
+      "total_strikes": {
+        "landed": 85,
+        "attempted": 120
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 5
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 318,
+      "head": {
+        "landed": 51,
+        "attempted": 78
+      },
+      "body": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 15,
+        "attempted": 35
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 41,
+        "attempted": 49
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 23,
+        "attempted": 48
+      },
+      "total_strikes": {
+        "landed": 34,
+        "attempted": 60
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 58,
+      "head": {
+        "landed": 14,
+        "attempted": 39
+      },
+      "body": {
+        "landed": 8,
+        "attempted": 8
+      },
+      "leg": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "distance": {
+        "landed": 22,
+        "attempted": 46
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 1
+      }
+    },
+    "fighter_1_age": 35,
+    "fighter_2_age": 27,
+    "fighter_1_height_cm": 183,
+    "fighter_1_reach_cm": 185,
+    "fighter_2_height_cm": 188,
+    "fighter_2_reach_cm": 190
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Welterweight",
+    "fighter_1": "Seokhyeon Ko",
+    "fighter_2": "Wellington Turman",
+    "winner": "Seokhyeon Ko",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Jason Herzog",
+    "fight_url": "http://ufcstats.com/fight-details/cd446b8759b30093",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 54,
+        "attempted": 98
+      },
+      "total_strikes": {
+        "landed": 99,
+        "attempted": 148
+      },
+      "takedowns": {
+        "landed": 6,
+        "attempted": 10
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 541,
+      "head": {
+        "landed": 36,
+        "attempted": 77
+      },
+      "body": {
+        "landed": 13,
+        "attempted": 16
+      },
+      "leg": {
+        "landed": 5,
+        "attempted": 5
+      },
+      "distance": {
+        "landed": 32,
+        "attempted": 66
+      },
+      "clinch": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "ground": {
+        "landed": 19,
+        "attempted": 28
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 36,
+        "attempted": 76
+      },
+      "total_strikes": {
+        "landed": 74,
+        "attempted": 117
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 20,
+        "attempted": 55
+      },
+      "body": {
+        "landed": 9,
+        "attempted": 11
+      },
+      "leg": {
+        "landed": 7,
+        "attempted": 10
+      },
+      "distance": {
+        "landed": 35,
+        "attempted": 75
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 33,
+    "fighter_2_age": 30,
+    "fighter_1_height_cm": 178,
+    "fighter_1_reach_cm": 180,
+    "fighter_2_height_cm": 183,
+    "fighter_2_reach_cm": 183
+  },
+  {
+    "event_name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "event_date": "2026-11-07",
+    "category": "Welterweight",
+    "fighter_1": "Jose Souza",
+    "fighter_2": "Jonny Parsons",
+    "winner": "Jose Souza",
+    "method": "KO/TKOPunches",
+    "round": 1,
+    "time": "4:16",
+    "referee": "Keith Peterson",
+    "fight_url": "http://ufcstats.com/fight-details/e2cd8521c8ba55b2",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 33,
+        "attempted": 42
+      },
+      "total_strikes": {
+        "landed": 33,
+        "attempted": 42
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 2,
+      "head": {
+        "landed": 23,
+        "attempted": 30
+      },
+      "body": {
+        "landed": 7,
+        "attempted": 9
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "distance": {
+        "landed": 33,
+        "attempted": 42
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 15,
+        "attempted": 30
+      },
+      "total_strikes": {
+        "landed": 16,
+        "attempted": 31
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 2,
+        "attempted": 15
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "leg": {
+        "landed": 13,
+        "attempted": 14
+      },
+      "distance": {
+        "landed": 15,
+        "attempted": 30
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 24,
+    "fighter_2_age": 35,
+    "fighter_1_height_cm": 190,
+    "fighter_1_reach_cm": 201,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 175
   }
 ]

@@ -4768,5 +4768,11 @@
     "date": "2026-10-31",
     "url": "http://ufcstats.com/event-details/0a66de3a797cf73a",
     "scrapped": true
+  },
+  {
+    "name": "UFC Fight Night: Cortes Acosta vs. Walker",
+    "date": "2026-11-07",
+    "url": "http://ufcstats.com/event-details/110404b505fb562c",
+    "scrapped": true
   }
 ]
