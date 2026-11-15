@@ -922670,5 +922670,1344 @@
     "fighter_1_reach_cm": 201,
     "fighter_2_height_cm": 175,
     "fighter_2_reach_cm": 175
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Heavyweight",
+    "fighter_1": "Ciryl Gane",
+    "fighter_2": "Josh Hokit",
+    "winner": "Ciryl Gane",
+    "method": "U-DEC",
+    "round": 5,
+    "time": "5:00",
+    "referee": "Marc Goddard",
+    "fight_url": "http://ufcstats.com/fight-details/30dbf1eceb2e1f8d",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 237,
+        "attempted": 343
+      },
+      "total_strikes": {
+        "landed": 298,
+        "attempted": 412
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 4,
+      "head": {
+        "landed": 170,
+        "attempted": 273
+      },
+      "body": {
+        "landed": 63,
+        "attempted": 66
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 179,
+        "attempted": 270
+      },
+      "clinch": {
+        "landed": 58,
+        "attempted": 73
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 146,
+        "attempted": 283
+      },
+      "total_strikes": {
+        "landed": 243,
+        "attempted": 384
+      },
+      "takedowns": {
+        "landed": 3,
+        "attempted": 30
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 277,
+      "head": {
+        "landed": 138,
+        "attempted": 273
+      },
+      "body": {
+        "landed": 8,
+        "attempted": 10
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 118,
+        "attempted": 244
+      },
+      "clinch": {
+        "landed": 26,
+        "attempted": 37
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 2
+      }
+    },
+    "fighter_1_age": 36,
+    "fighter_2_age": 29,
+    "fighter_1_height_cm": 193,
+    "fighter_1_reach_cm": 206,
+    "fighter_2_height_cm": 185,
+    "fighter_2_reach_cm": 185
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Women's Bantamweight",
+    "fighter_1": "Kayla Harrison",
+    "fighter_2": "Amanda Nunes",
+    "winner": "Kayla Harrison",
+    "method": "SUBRear Naked Choke",
+    "round": 4,
+    "time": "1:29",
+    "referee": "Blake Grice",
+    "fight_url": "http://ufcstats.com/fight-details/32112fd0aaf7fba2",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 25,
+        "attempted": 41
+      },
+      "total_strikes": {
+        "landed": 169,
+        "attempted": 192
+      },
+      "takedowns": {
+        "landed": 3,
+        "attempted": 9
+      },
+      "sub_attempts": 2,
+      "reversals": 1,
+      "control_time_seconds": 341,
+      "head": {
+        "landed": 17,
+        "attempted": 31
+      },
+      "body": {
+        "landed": 4,
+        "attempted": 5
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 5
+      },
+      "distance": {
+        "landed": 9,
+        "attempted": 24
+      },
+      "clinch": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "ground": {
+        "landed": 13,
+        "attempted": 13
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 31,
+        "attempted": 62
+      },
+      "total_strikes": {
+        "landed": 62,
+        "attempted": 93
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 7
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 268,
+      "head": {
+        "landed": 16,
+        "attempted": 41
+      },
+      "body": {
+        "landed": 12,
+        "attempted": 17
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 21,
+        "attempted": 50
+      },
+      "clinch": {
+        "landed": 10,
+        "attempted": 12
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 36,
+    "fighter_2_age": 38,
+    "fighter_1_height_cm": 173,
+    "fighter_1_reach_cm": 168,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 175
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Middleweight",
+    "fighter_1": "Caio Borralho",
+    "fighter_2": "Yousri Belgaroui",
+    "winner": "Caio Borralho",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Keith Peterson",
+    "fight_url": "http://ufcstats.com/fight-details/b8e1d974531a3d86",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 20,
+        "attempted": 37
+      },
+      "total_strikes": {
+        "landed": 37,
+        "attempted": 57
+      },
+      "takedowns": {
+        "landed": 5,
+        "attempted": 13
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 467,
+      "head": {
+        "landed": 15,
+        "attempted": 31
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "leg": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "distance": {
+        "landed": 15,
+        "attempted": 32
+      },
+      "clinch": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 2
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 28,
+        "attempted": 50
+      },
+      "total_strikes": {
+        "landed": 51,
+        "attempted": 73
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 7,
+        "attempted": 20
+      },
+      "body": {
+        "landed": 15,
+        "attempted": 22
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 8
+      },
+      "distance": {
+        "landed": 27,
+        "attempted": 49
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 33,
+    "fighter_2_age": 34,
+    "fighter_1_height_cm": 185,
+    "fighter_1_reach_cm": 190,
+    "fighter_2_height_cm": 198,
+    "fighter_2_reach_cm": 201
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Welterweight",
+    "fighter_1": "Uros Medic",
+    "fighter_2": "Kevin Holland",
+    "winner": "Draw",
+    "method": "M-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Marc Goddard",
+    "fight_url": "http://ufcstats.com/fight-details/79c49d244eab9005",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 35,
+        "attempted": 60
+      },
+      "total_strikes": {
+        "landed": 43,
+        "attempted": 70
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 7,
+      "head": {
+        "landed": 20,
+        "attempted": 43
+      },
+      "body": {
+        "landed": 11,
+        "attempted": 13
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 33,
+        "attempted": 55
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 3
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 2
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 53,
+        "attempted": 105
+      },
+      "total_strikes": {
+        "landed": 64,
+        "attempted": 116
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 9
+      },
+      "sub_attempts": 2,
+      "reversals": 0,
+      "control_time_seconds": 156,
+      "head": {
+        "landed": 15,
+        "attempted": 50
+      },
+      "body": {
+        "landed": 12,
+        "attempted": 21
+      },
+      "leg": {
+        "landed": 26,
+        "attempted": 34
+      },
+      "distance": {
+        "landed": 46,
+        "attempted": 98
+      },
+      "clinch": {
+        "landed": 7,
+        "attempted": 7
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 33,
+    "fighter_2_age": 34,
+    "fighter_1_height_cm": 185,
+    "fighter_1_reach_cm": 180,
+    "fighter_2_height_cm": 190,
+    "fighter_2_reach_cm": 206
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Flyweight",
+    "fighter_1": "Luis Gurule",
+    "fighter_2": "Bilal Hasan",
+    "winner": "Luis Gurule",
+    "method": "S-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Kevin MacDonald",
+    "fight_url": "http://ufcstats.com/fight-details/fdefe4d1a8ef2997",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 39,
+        "attempted": 96
+      },
+      "total_strikes": {
+        "landed": 111,
+        "attempted": 173
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 5
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 379,
+      "head": {
+        "landed": 14,
+        "attempted": 60
+      },
+      "body": {
+        "landed": 9,
+        "attempted": 13
+      },
+      "leg": {
+        "landed": 16,
+        "attempted": 23
+      },
+      "distance": {
+        "landed": 25,
+        "attempted": 74
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 5
+      },
+      "ground": {
+        "landed": 13,
+        "attempted": 17
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 52,
+        "attempted": 109
+      },
+      "total_strikes": {
+        "landed": 58,
+        "attempted": 116
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 14,
+        "attempted": 57
+      },
+      "body": {
+        "landed": 29,
+        "attempted": 41
+      },
+      "leg": {
+        "landed": 9,
+        "attempted": 11
+      },
+      "distance": {
+        "landed": 46,
+        "attempted": 102
+      },
+      "clinch": {
+        "landed": 6,
+        "attempted": 7
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 32,
+    "fighter_2_age": 25,
+    "fighter_1_height_cm": 165,
+    "fighter_1_reach_cm": 163,
+    "fighter_2_height_cm": 170,
+    "fighter_2_reach_cm": 178
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Welterweight",
+    "fighter_1": "Stephen Thompson",
+    "fighter_2": "Charles Radtke",
+    "winner": "Stephen Thompson",
+    "method": "KO/TKOKick",
+    "round": 3,
+    "time": "2:54",
+    "referee": "Marc Goddard",
+    "fight_url": "http://ufcstats.com/fight-details/7c4d24762cdfdae5",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 67,
+        "attempted": 122
+      },
+      "total_strikes": {
+        "landed": 89,
+        "attempted": 147
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 32,
+      "head": {
+        "landed": 46,
+        "attempted": 96
+      },
+      "body": {
+        "landed": 16,
+        "attempted": 21
+      },
+      "leg": {
+        "landed": 5,
+        "attempted": 5
+      },
+      "distance": {
+        "landed": 62,
+        "attempted": 117
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "ground": {
+        "landed": 1,
+        "attempted": 1
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 11,
+        "attempted": 40
+      },
+      "total_strikes": {
+        "landed": 38,
+        "attempted": 72
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 7
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 287,
+      "head": {
+        "landed": 7,
+        "attempted": 35
+      },
+      "body": {
+        "landed": 1,
+        "attempted": 2
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "distance": {
+        "landed": 9,
+        "attempted": 38
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 43,
+    "fighter_2_age": 36,
+    "fighter_1_height_cm": 183,
+    "fighter_1_reach_cm": 190,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 183
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Lightweight",
+    "fighter_1": "Chris Duncan",
+    "fighter_2": "Drew Dober",
+    "winner": "Chris Duncan",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Blake Grice",
+    "fight_url": "http://ufcstats.com/fight-details/f11b0e41c0c97900",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 61,
+        "attempted": 122
+      },
+      "total_strikes": {
+        "landed": 69,
+        "attempted": 130
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 6
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 60,
+      "head": {
+        "landed": 28,
+        "attempted": 79
+      },
+      "body": {
+        "landed": 29,
+        "attempted": 39
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 56,
+        "attempted": 115
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "ground": {
+        "landed": 3,
+        "attempted": 5
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 49,
+        "attempted": 125
+      },
+      "total_strikes": {
+        "landed": 53,
+        "attempted": 130
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 33,
+        "attempted": 107
+      },
+      "body": {
+        "landed": 8,
+        "attempted": 10
+      },
+      "leg": {
+        "landed": 8,
+        "attempted": 8
+      },
+      "distance": {
+        "landed": 47,
+        "attempted": 122
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 3
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 33,
+    "fighter_2_age": 38,
+    "fighter_1_height_cm": 178,
+    "fighter_1_reach_cm": 180,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 178
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Lightweight",
+    "fighter_1": "Terrance McKinney",
+    "fighter_2": "Jim Miller",
+    "winner": "Terrance McKinney",
+    "method": "KO/TKOPunch",
+    "round": 1,
+    "time": "1:53",
+    "referee": "Keith Peterson",
+    "fight_url": "http://ufcstats.com/fight-details/cb2fd3afd5031f0d",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 19,
+        "attempted": 44
+      },
+      "total_strikes": {
+        "landed": 20,
+        "attempted": 45
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 5,
+      "head": {
+        "landed": 14,
+        "attempted": 39
+      },
+      "body": {
+        "landed": 5,
+        "attempted": 5
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 17,
+        "attempted": 38
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 6
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 16,
+        "attempted": 26
+      },
+      "total_strikes": {
+        "landed": 16,
+        "attempted": 26
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 8,
+        "attempted": 17
+      },
+      "body": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 7
+      },
+      "distance": {
+        "landed": 16,
+        "attempted": 26
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 32,
+    "fighter_2_age": 43,
+    "fighter_1_height_cm": 178,
+    "fighter_1_reach_cm": 185,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 180
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Catch Weight",
+    "fighter_1": "Cesar Almeida",
+    "fighter_2": "Donte Johnson",
+    "winner": "Cesar Almeida",
+    "method": "KO/TKOPunch",
+    "round": 1,
+    "time": "3:20",
+    "referee": "Kevin MacDonald",
+    "fight_url": "http://ufcstats.com/fight-details/2a4b33c38e7b16b0",
+    "stats_fighter_1": {
+      "knockdowns": 2,
+      "sig_strikes": {
+        "landed": 28,
+        "attempted": 47
+      },
+      "total_strikes": {
+        "landed": 35,
+        "attempted": 59
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 22,
+      "head": {
+        "landed": 20,
+        "attempted": 34
+      },
+      "body": {
+        "landed": 6,
+        "attempted": 9
+      },
+      "leg": {
+        "landed": 2,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 20,
+        "attempted": 34
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 2
+      },
+      "ground": {
+        "landed": 7,
+        "attempted": 11
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 16,
+        "attempted": 42
+      },
+      "total_strikes": {
+        "landed": 16,
+        "attempted": 42
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 10,
+        "attempted": 36
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "distance": {
+        "landed": 16,
+        "attempted": 42
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 38,
+    "fighter_2_age": 27,
+    "fighter_1_height_cm": 185,
+    "fighter_1_reach_cm": 188,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 188
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Lightweight",
+    "fighter_1": "Melquizael Costa",
+    "fighter_2": "Jared Gordon",
+    "winner": "Melquizael Costa",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Marc Goddard",
+    "fight_url": "http://ufcstats.com/fight-details/9dbb5ad42f7801f9",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 54,
+        "attempted": 127
+      },
+      "total_strikes": {
+        "landed": 82,
+        "attempted": 159
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 2,
+      "reversals": 0,
+      "control_time_seconds": 21,
+      "head": {
+        "landed": 26,
+        "attempted": 89
+      },
+      "body": {
+        "landed": 17,
+        "attempted": 25
+      },
+      "leg": {
+        "landed": 11,
+        "attempted": 13
+      },
+      "distance": {
+        "landed": 52,
+        "attempted": 124
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 3
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 20,
+        "attempted": 48
+      },
+      "total_strikes": {
+        "landed": 69,
+        "attempted": 106
+      },
+      "takedowns": {
+        "landed": 4,
+        "attempted": 12
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 445,
+      "head": {
+        "landed": 14,
+        "attempted": 38
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 6
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 14,
+        "attempted": 38
+      },
+      "clinch": {
+        "landed": 5,
+        "attempted": 8
+      },
+      "ground": {
+        "landed": 1,
+        "attempted": 2
+      }
+    },
+    "fighter_1_age": 30,
+    "fighter_2_age": 38,
+    "fighter_1_height_cm": 178,
+    "fighter_1_reach_cm": 180,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 173
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Women's Bantamweight",
+    "fighter_1": "Bia Mesquita",
+    "fighter_2": "Macy Chiasson",
+    "winner": "Bia Mesquita",
+    "method": "SUBRear Naked Choke",
+    "round": 1,
+    "time": "3:23",
+    "referee": "Blake Grice",
+    "fight_url": "http://ufcstats.com/fight-details/f24ca8e51be2ba77",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 18,
+        "attempted": 25
+      },
+      "total_strikes": {
+        "landed": 26,
+        "attempted": 34
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 2
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 119,
+      "head": {
+        "landed": 18,
+        "attempted": 25
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 4,
+        "attempted": 8
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 14,
+        "attempted": 17
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 1,
+        "attempted": 9
+      },
+      "total_strikes": {
+        "landed": 1,
+        "attempted": 9
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 1,
+        "attempted": 8
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 1,
+        "attempted": 9
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 35,
+    "fighter_2_age": 35,
+    "fighter_1_height_cm": 163,
+    "fighter_1_reach_cm": 170,
+    "fighter_2_height_cm": 180,
+    "fighter_2_reach_cm": 183
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Bantamweight",
+    "fighter_1": "Juan Diaz",
+    "fighter_2": "Alatengheili",
+    "winner": "Juan Diaz",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Kevin Mulhall",
+    "fight_url": "http://ufcstats.com/fight-details/93d70d9869c66ed1",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 108,
+        "attempted": 240
+      },
+      "total_strikes": {
+        "landed": 129,
+        "attempted": 262
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 57,
+      "head": {
+        "landed": 91,
+        "attempted": 215
+      },
+      "body": {
+        "landed": 12,
+        "attempted": 17
+      },
+      "leg": {
+        "landed": 5,
+        "attempted": 8
+      },
+      "distance": {
+        "landed": 95,
+        "attempted": 222
+      },
+      "clinch": {
+        "landed": 13,
+        "attempted": 18
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 48,
+        "attempted": 160
+      },
+      "total_strikes": {
+        "landed": 58,
+        "attempted": 172
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 2
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 27,
+        "attempted": 130
+      },
+      "body": {
+        "landed": 15,
+        "attempted": 21
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 9
+      },
+      "distance": {
+        "landed": 43,
+        "attempted": 153
+      },
+      "clinch": {
+        "landed": 5,
+        "attempted": 7
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 28,
+    "fighter_2_age": 34,
+    "fighter_1_height_cm": 173,
+    "fighter_1_reach_cm": 175,
+    "fighter_2_height_cm": 165,
+    "fighter_2_reach_cm": 168
+  },
+  {
+    "event_name": "UFC 334: Gane vs. Hokit",
+    "event_date": "2026-11-14",
+    "category": "Lightweight",
+    "fighter_1": "Evan Elder",
+    "fighter_2": "Samuel Sanches",
+    "winner": "Evan Elder",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Kevin MacDonald",
+    "fight_url": "http://ufcstats.com/fight-details/aad8a97d1a0852a0",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 105,
+        "attempted": 169
+      },
+      "total_strikes": {
+        "landed": 138,
+        "attempted": 215
+      },
+      "takedowns": {
+        "landed": 6,
+        "attempted": 10
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 363,
+      "head": {
+        "landed": 61,
+        "attempted": 119
+      },
+      "body": {
+        "landed": 21,
+        "attempted": 26
+      },
+      "leg": {
+        "landed": 23,
+        "attempted": 24
+      },
+      "distance": {
+        "landed": 90,
+        "attempted": 151
+      },
+      "clinch": {
+        "landed": 7,
+        "attempted": 9
+      },
+      "ground": {
+        "landed": 8,
+        "attempted": 9
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 73,
+        "attempted": 174
+      },
+      "total_strikes": {
+        "landed": 81,
+        "attempted": 182
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 1,
+      "control_time_seconds": 13,
+      "head": {
+        "landed": 66,
+        "attempted": 164
+      },
+      "body": {
+        "landed": 7,
+        "attempted": 10
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 67,
+        "attempted": 167
+      },
+      "clinch": {
+        "landed": 6,
+        "attempted": 6
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 1
+      }
+    },
+    "fighter_1_age": 29,
+    "fighter_2_age": 23,
+    "fighter_1_height_cm": 178,
+    "fighter_1_reach_cm": 183,
+    "fighter_2_height_cm": 178,
+    "fighter_2_reach_cm": 188
   }
 ]

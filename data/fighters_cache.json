@@ -22237,5 +22237,13 @@
     "stance": "Switch",
     "dob": "1996-02-10",
     "debut_date": "2026-11-07"
+  },
+  "Samuel Sanches": {
+    "height_cm": 178,
+    "weight_lbs": 155,
+    "reach_cm": 188,
+    "stance": "Orthodox",
+    "dob": "2003-01-28",
+    "debut_date": "2026-11-14"
   }
 }

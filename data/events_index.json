@@ -4774,5 +4774,11 @@
     "date": "2026-11-07",
     "url": "http://ufcstats.com/event-details/110404b505fb562c",
     "scrapped": true
+  },
+  {
+    "name": "UFC 334: Gane vs. Hokit",
+    "date": "2026-11-14",
+    "url": "http://ufcstats.com/event-details/402ea3b5ee233852",
+    "scrapped": true
   }
 ]
