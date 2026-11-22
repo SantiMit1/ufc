@@ -4780,5 +4780,11 @@
     "date": "2026-11-14",
     "url": "http://ufcstats.com/event-details/402ea3b5ee233852",
     "scrapped": true
+  },
+  {
+    "name": "UFC Fight Night: Prochazka vs. Stirling",
+    "date": "2026-11-21",
+    "url": "http://ufcstats.com/event-details/cbf69fa846c7e3ee",
+    "scrapped": true
   }
 ]
