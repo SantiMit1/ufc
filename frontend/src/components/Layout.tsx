@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 const NAV = [
   { to: '/pelea', label: 'Pelea' },
+  { to: '/rankings', label: 'Rankings' },
 ]
 
 export default function Layout() {
