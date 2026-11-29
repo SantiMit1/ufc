@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import FightPage from './pages/FightPage'
 import FighterPage from './pages/FighterPage'
+import HistoryPage from './pages/HistoryPage'
 import RankingsPage from './pages/RankingsPage'
 
 export default function App() {
@@ -10,6 +11,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<FightPage />} />
         <Route path="/pelea" element={<FightPage />} />
+        <Route path="/historial" element={<HistoryPage />} />
         <Route path="/rankings" element={<RankingsPage />} />
         <Route path="/peleador" element={<FighterPage />} />
         <Route
