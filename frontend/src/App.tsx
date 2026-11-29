@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import FightPage from './pages/FightPage'
+import FighterPage from './pages/FighterPage'
 
 export default function App() {
   return (
@@ -8,6 +9,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<FightPage />} />
         <Route path="/pelea" element={<FightPage />} />
+        <Route path="/peleador" element={<FighterPage />} />
         <Route
           path="*"
           element={
