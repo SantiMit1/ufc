@@ -25,48 +25,13 @@ from fighter_engine import (
     make_initial_state,
     predict_fight,
 )
+from names import canonical_fighter, canonical_weight_class
 from stats_utils import compute_priors, load_fighter_cache, load_fights
 
 try:
     import shap
 except ImportError:
     shap = None
-
-# --- case-insensitive helpers ---
-def _canonical_weight_class(cat: str | None) -> str | None:
-    if cat is None:
-        return None
-    s = cat.strip()
-    if not s:
-        return cat
-    low = s.lower()
-    # map case-insensitively to canonical WEIGHT_CLASSES
-    mapping = {c.lower(): c for c in WEIGHT_CLASSES}
-    # also handle common variants: "light weight" -> "lightweight", remove spaces/hyphens
-    norm = low.replace(" ", "").replace("-", "").replace("_", "")
-    for k, v in mapping.items():
-        if k.replace(" ", "").replace("-", "") == norm:
-            return v
-    return mapping.get(low, s)  # fallback to original if not found (will warn)
-
-def _canonical_fighter(name: str, cache: dict, states: dict | None = None) -> str:
-    s = name.strip()
-    if not s:
-        return name
-    # exact match first
-    if s in cache or (states is not None and s in states):
-        return s
-    # build lower map
-    all_names = set(cache.keys())
-    if states is not None:
-        all_names.update(states.keys())
-    lower_map = {n.lower(): n for n in all_names}
-    low = s.lower()
-    if low in lower_map:
-        return lower_map[low]
-    # also try substring? For predict we want exact case-insensitive, not fuzzy,
-    # but we can keep exact lower match only. Return original if not found.
-    return lower_map.get(low, s)
 
 # ---------- helpers ----------
 
@@ -165,7 +130,7 @@ def handle_fight(args):
         raw_a = args.fighter_a.strip()
         raw_b = args.fighter_b.strip()
         raw_cat = args.weight_class
-        category = _canonical_weight_class(raw_cat) if raw_cat else "Lightweight"
+        category = canonical_weight_class(raw_cat) if raw_cat else "Lightweight"
         if not args.weight_class:
             print(f"warning: --weight-class not provided, defaulting to {category}", file=sys.stderr)
         max_rounds = args.rounds if args.rounds else 3
@@ -175,8 +140,8 @@ def handle_fight(args):
         fighter_states = build_fighter_states(fights, cache)
 
         # Canonicalize fighter names case-insensitively
-        fighter_a = _canonical_fighter(raw_a, cache, fighter_states)
-        fighter_b = _canonical_fighter(raw_b, cache, fighter_states)
+        fighter_a = canonical_fighter(raw_a, cache, fighter_states)
+        fighter_b = canonical_fighter(raw_b, cache, fighter_states)
 
         # Validate weight class (case-insensitive)
         if category not in WEIGHT_CLASSES:
@@ -398,7 +363,7 @@ def handle_fight(args):
     try:
         category = WEIGHT_CLASSES[int(wc_input) - 1]
     except (ValueError, IndexError):
-        category = _canonical_weight_class(wc_input) or wc_input
+        category = canonical_weight_class(wc_input) or wc_input
     print(f"  Weight class: {category}")
     print("\n  Rounds:")
     print("    1. 3 rounds (non-title / prelim)")

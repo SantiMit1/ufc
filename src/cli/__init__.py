@@ -20,6 +20,7 @@ from cli.cmd_info import handle_info
 from cli.cmd_pipeline import handle_pipeline
 from cli.cmd_predict import handle_event, handle_fight, handle_url
 from cli.cmd_train import handle_train
+from cli.cmd_web import handle_web
 
 
 def _get_version():
@@ -120,6 +121,13 @@ def build_parser():
     p_info.add_argument("--json", action="store_true", help="output JSON")
     p_info.set_defaults(func=_handle_info)
 
+    # --- web ---
+    p_web = sub.add_parser("web", help="serve the web UI + JSON API")
+    p_web.add_argument("--host", default="127.0.0.1", help="bind host (default 127.0.0.1)")
+    p_web.add_argument("--port", type=int, default=8000, help="bind port (default 8000)")
+    p_web.add_argument("--reload", action="store_true", help="reload on code changes (development only)")
+    p_web.set_defaults(func=_handle_web)
+
     return parser
 
 
@@ -165,6 +173,10 @@ def _handle_pipeline(args):
 
 def _handle_info(args):
     return handle_info(args)
+
+
+def _handle_web(args):
+    return handle_web(args)
 
 
 def main(argv=None):

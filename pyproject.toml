@@ -49,9 +49,22 @@ dependencies = [
 [project.scripts]
 ufc = "cli:main"
 
+[project.optional-dependencies]
+web = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+]
+dev = [
+  "pytest>=8",
+  "httpx>=0.27",
+]
+
 [tool.setuptools]
 package-dir = {"" = "src"}
-py-modules = ["config", "ensemble_utils", "fighter_engine", "fighter_history", "stats_utils", "feature_engineering", "train_model"]
+py-modules = ["config", "ensemble_utils", "fighter_engine", "fighter_history", "names", "stats_utils", "feature_engineering", "train_model"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
