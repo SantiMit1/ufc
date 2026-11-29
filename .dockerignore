@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+*.egg-info
+src/*.egg-info
+frontend/node_modules
+frontend/dist
+frontend/*.tsbuildinfo
+data/dataset.csv
+.env

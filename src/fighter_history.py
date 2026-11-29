@@ -17,6 +17,7 @@ Input interactivo por terminal con autocompletado (como predict.py):
 """
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,17 +37,17 @@ def load_fights(path: Path) -> list:
         return json.load(f)
 
 
-def build_history(target: str, fights: list):
+def build_history(target: str, fights: list, cutoff: datetime | None = None):
     """Recorre peleas cronologicamente y extrae el historial de `target`.
 
     Delega el loop cronológico, Elo decay y post-fight updates a
     ``FightStateEngine`` (``cutoff=None`` para mostrar historial completo
-    pre-2012 también). El cálculo de ELO pre/post/expected replica
-    exactamente la lógica de ``fighter_engine`` (K variable, decay, Elo).
+    pre-2012 también; ``cutoff=CUTOFF_DATE`` para replicar el Elo actual del
+    modelo). El cálculo de ELO pre/post/expected replica exactamente la lógica
+    de ``fighter_engine`` (K variable, decay, Elo).
     """
     target_lower = target.lower()
-    # cutoff=None -> incluye toda la historia, igual que el comportamiento previo
-    engine = FightStateEngine(fights, cutoff=None)
+    engine = FightStateEngine(fights, cutoff=cutoff)
     history = []
 
     for fight in engine:

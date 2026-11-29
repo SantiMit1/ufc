@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: ufc-predictor-web
+    init: true
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Para usar los artefactos del host sin rebuild:
+    # volumes:
+    #   - ./data:/app/data:ro
+    #   - ./models:/app/models:ro
