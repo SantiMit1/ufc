@@ -4,6 +4,7 @@ const NAV = [
   { to: '/pelea', label: 'Pelea' },
   { to: '/historial', label: 'Historial' },
   { to: '/rankings', label: 'Rankings' },
+  { to: '/modelo', label: 'Modelo' },
 ]
 
 export default function Layout() {
