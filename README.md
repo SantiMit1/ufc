@@ -29,9 +29,34 @@ ufc backtest --start 2015-01-01 [--end 2019-12-31] [--json]
 ufc history "Jon Jones" [--json]   # sin arg -> interactivo
 ufc pipeline [--skip-train] [--seed 42]  # build-index -> scrape -> features
 ufc info [--json]                  # estado data/models
+ufc web [--host 127.0.0.1 --port 8000]  # UI web + API (ver "Web UI")
 ```
 
 Flags globales: `--model`, `--features`, `--data-dir`, `-v`/`-q`, `--version`. Ver `ufc <command> --help`.
+
+## Web UI
+
+Interfaz web local (React + FastAPI) con predicción de peleas, eventos, rankings Elo e historial.
+
+```bash
+pip install -e ".[web]"                       # una vez
+cd frontend && pnpm install && pnpm run build && cd ..
+
+ufc web                                       # http://localhost:8000
+```
+
+Desarrollo con hot reload (dos terminales):
+
+```bash
+ufc web                                       # API en http://127.0.0.1:8000
+cd frontend && pnpm run dev                   # UI en http://localhost:5173
+```
+
+Docker (requiere tener el modelo entrenado, `models/*.pkl`):
+
+```bash
+docker compose up --build                     # http://localhost:8000
+```
 
 ## Pipeline (legacy scripts)
 
