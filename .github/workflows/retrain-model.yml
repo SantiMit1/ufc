@@ -1,0 +1,64 @@
+name: retrain-model
+
+on:
+  workflow_run:
+    workflows: ["weekly-data-update"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retrain-model
+  cancel-in-progress: false
+
+jobs:
+  retrain:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -e .
+
+      - name: Train stacking ensemble
+        run: ufc train
+
+      - name: Commit updated model
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/
+          if git diff --staged --quiet; then
+            echo "Model artifacts unchanged; nothing to commit."
+            exit 0
+          fi
+          METRICS=$(python -c "import joblib; m=joblib.load('models/ufc_stacking_ensemble_meta.pkl'); c=m.get('calibration', {}); print('logloss=%.4f acc=%.4f auc=%.4f' % (c.get('cal_test_log_loss', float('nan')), m.get('test_accuracy', float('nan')), m.get('test_roc_auc', float('nan'))))")
+          git commit -m "model: retrain on latest data (${METRICS})"
+          pushed=0
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push; then
+              pushed=1
+              break
+            fi
+            echo "push attempt ${attempt}/3 failed; retrying in 15s"
+            sleep 15
+          done
+          if [ "$pushed" -ne 1 ]; then
+            echo "error: could not push model commit after 3 attempts" >&2
+            exit 1
+          fi
