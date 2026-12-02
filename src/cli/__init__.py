@@ -1,6 +1,7 @@
 """Unified CLI for UFC predictor — entry point `ufc = "cli:main"`."""
 
 import argparse
+import os
 import sys
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as pkg_version
@@ -124,7 +125,12 @@ def build_parser():
     # --- web ---
     p_web = sub.add_parser("web", help="serve the web UI + JSON API")
     p_web.add_argument("--host", default="127.0.0.1", help="bind host (default 127.0.0.1)")
-    p_web.add_argument("--port", type=int, default=8000, help="bind port (default 8000)")
+    p_web.add_argument(
+        "--port",
+        type=int,
+        default=int(os.environ.get("PORT") or 8000),
+        help="bind port (default: $PORT or 8000)",
+    )
     p_web.add_argument("--reload", action="store_true", help="reload on code changes (development only)")
     p_web.set_defaults(func=_handle_web)
 

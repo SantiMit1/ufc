@@ -153,3 +153,12 @@ python src/prediction/predict_url.py "http://ufcstats.com/event-details/..."
 - Lados A/B se asignan **al azar** por combate (`random.seed(42)`).
 - *Bayesian shrinkage* hacia priors poblacionales; clases de peso con < 200 combos caen a `"global"`.
 - Elo con K-factor variable (96/64/40/24 por bandas de experiencia) y decaimiento por inactividad > 1 año.
+
+## Deploy (Vercel · Container Runtime)
+
+- **Importar el repo en Vercel:** con el `Dockerfile` en la raíz el proyecto toma el preset *Container* automáticamente; si no, `vercel project update --framework container --yes`.
+- **`PORT=8000` obligatorio** en Settings → Environment Variables: Vercel rutea al puerto 80 por defecto y el contenedor corre como usuario `app` (no puede bindear 80), por eso el server toma `$PORT` con fallback 8000 (`ufc web --host 0.0.0.0`).
+- **Escala a cero** a los 5 min sin tráfico: el primer request tras ese lapso paga el arranque en frío (imagen grande + carga de datos/modelo).
+- **Redeploy:** cada push a `main` redeploya; el workflow `retrain-model` (nuevo) commitea un modelo reentrenado después de `weekly-data-update`.
+- **Artefactos de `models/` versionados** porque el build de la imagen los necesita (`COPY models ./models`).
+- **`retrain-model` usa `workflow_run`**: sólo se activa cuando el archivo está en la rama por defecto (`main`); hasta entonces se puede lanzar a mano con `workflow_dispatch`.

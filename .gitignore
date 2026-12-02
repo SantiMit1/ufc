@@ -4,6 +4,9 @@ src/ufc_predictor.egg-info/
 *.egg-info/
 models/*
 !models/.gitkeep
+!models/ufc_stacking_ensemble.pkl
+!models/ufc_stacking_ensemble_meta.pkl
+!models/stacking_ensemble_feature_importance.png
 frontend/node_modules/
 frontend/dist/
 frontend/*.tsbuildinfo
