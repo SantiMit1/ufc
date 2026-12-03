@@ -8,7 +8,7 @@ Pipeline de machine learning que predice el ganador de peleas de UFC a partir de
 
 La aplicación está publicada en:
 
-**`https://<tu-deploy>.vercel.app`** <!-- TODO: reemplazar por la URL real del deploy -->
+**[https://ufc-rosy.vercel.app](https://ufc-rosy.vercel.app/)**
 
 Se puede usar sin instalar nada: predecir una pelea, ver rankings Elo, el historial de eventos y las probabilidades de todos los combates de un evento.
 
