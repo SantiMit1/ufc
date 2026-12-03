@@ -71,10 +71,6 @@ export default function ModelPage() {
                 Cargado: {data.data.loaded_at}
                 {data.warmup_ok ? ' · warmup OK' : ''}
               </p>
-              <p className="mt-3 text-xs text-slate-500">
-                Si ejecutas <code className="text-slate-300">ufc pipeline</code> o reentrenas, reinicia el servidor para
-                recargar datos y modelo.
-              </p>
             </Section>
           </div>
 
