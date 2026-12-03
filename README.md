@@ -2,7 +2,6 @@
 
 Pipeline de machine learning que predice el ganador de peleas de UFC a partir de datos scrapeados de [ufcstats.com](http://ufcstats.com). Combina un **stacking ensemble** (LightGBM + XGBoost + regresión logística) con ingeniería de features cronológica y sin *lookahead*, calibración de probabilidades y explicaciones SHAP.
 
-**Stack:** Python · LightGBM · XGBoost · scikit-learn · FastAPI · React · Vite · Tailwind
 
 ## Deploy
 
@@ -11,8 +10,6 @@ La aplicación está publicada en:
 **[https://ufc-rosy.vercel.app](https://ufc-rosy.vercel.app/)**
 
 Se puede usar sin instalar nada: predecir una pelea, ver rankings Elo, el historial de eventos y las probabilidades de todos los combates de un evento.
-
-Corre en Vercel como un contenedor único (el `Dockerfile` de la raíz compila el frontend y sirve la SPA + la API). El contenedor escala a cero a los 5 minutos sin tráfico, así que la primera visita puede tardar unos segundos.
 
 Para correrla localmente: `ufc web` (ver [Web local](#web-local)) o `docker compose up --build`.
 
