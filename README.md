@@ -1,164 +1,150 @@
 # UFC Fight Predictor
 
-Pipeline de machine learning que predice el ganador de combates de UFC usando un **stacking ensemble** (LightGBM + XGBoost + Regresión Logística) entrenado sobre datos scrapeados de la web oficial de la UFC.
+Pipeline de machine learning que predice el ganador de peleas de UFC a partir de datos scrapeados de [ufcstats.com](http://ufcstats.com). Combina un **stacking ensemble** (LightGBM + XGBoost + regresión logística) con ingeniería de features cronológica y sin *lookahead*, calibración de probabilidades y explicaciones SHAP.
 
-## Unified CLI (`ufc`)
+**Stack:** Python · LightGBM · XGBoost · scikit-learn · FastAPI · React · Vite · Tailwind
 
-CLI unificado con `argparse` (english, salida tabla por defecto, `--json` opt-in). Requiere instalación editable:
+## Deploy
+
+La aplicación está publicada en:
+
+**`https://<tu-deploy>.vercel.app`** <!-- TODO: reemplazar por la URL real del deploy -->
+
+Se puede usar sin instalar nada: predecir una pelea, ver rankings Elo, el historial de eventos y las probabilidades de todos los combates de un evento.
+
+Corre en Vercel como un contenedor único (el `Dockerfile` de la raíz compila el frontend y sirve la SPA + la API). El contenedor escala a cero a los 5 minutos sin tráfico, así que la primera visita puede tardar unos segundos.
+
+Para correrla localmente: `ufc web` (ver [Web local](#web-local)) o `docker compose up --build`.
+
+## Cómo usar el CLI
+
+### Instalación
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # Linux/macOS — .venv\Scripts\activate en Windows
-pip install -e .                   # crea el binario `ufc` en .venv/bin/
-playwright install chromium        # requerido para `ufc data scrape` y `ufc predict url`
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -e .                 # instala el binario `ufc`
+playwright install chromium      # sólo para scrapear (`ufc data scrape`, `ufc predict url`)
 ufc --help
 ```
 
-Comandos:
+### Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `ufc data build-index` | Índice de eventos → `data/events_index.json` |
+| `ufc data scrape [--limit N] [--force]` | Combates → `data/fights.json`, `fighters_cache.json` |
+| `ufc data features [--seed 42]` | Features → `data/dataset.csv` |
+| `ufc train [--quick] [--no-plot]` | Entrena el stacking ensemble |
+| `ufc predict fight ...` | Predice una pelea (interactivo sin argumentos) |
+| `ufc predict event --event "..."` | Predice todos los combates de un evento |
+| `ufc predict url <ufcstats URL>` | Scrapea un evento y lo predice |
+| `ufc backtest --start YYYY-MM-DD` | Evalúa el modelo sin *lookahead* |
+| `ufc history [fighter]` | Historial Elo de un peleador |
+| `ufc pipeline [--skip-train]` | build-index → scrape → features |
+| `ufc info [--json]` | Estado de datos y modelo |
+| `ufc web [--host] [--port]` | UI web + API JSON |
+
+Todos los comandos de predicción y análisis aceptan `--json`. Flags globales: `--model`, `--features`, `--data-dir`, `-v`/`-q`, `--version`. Ver `ufc <command> --help`.
+
+### Web local
+
+API + UI en un solo proceso:
 
 ```bash
-ufc data build-index               # índice de eventos → data/events_index.json
-ufc data scrape [--limit N] [--force]  # scrape combates → data/fights.json, fighters_cache.json
-ufc data features [--seed 42]      # features → data/dataset.csv
-ufc train [--quick] [--no-plot]    # entrena stacking ensemble
-ufc predict fight --fighter-a "Topuria" --fighter-b "Oliveira" --weight-class Lightweight [--json] [--explain]
-ufc predict fight                  # modo interactivo (autocomplete + SHAP)
-ufc predict event --event "UFC 328: ..." [--exact] [--json]   # tabla por defecto
-ufc predict url "http://ufcstats.com/event-details/..." [--json]
-ufc backtest --start 2015-01-01 [--end 2019-12-31] [--json]
-ufc history "Jon Jones" [--json]   # sin arg -> interactivo
-ufc pipeline [--skip-train] [--seed 42]  # build-index -> scrape -> features
-ufc info [--json]                  # estado data/models
-ufc web [--host 127.0.0.1 --port 8000]  # UI web + API (ver "Web UI")
-```
-
-Flags globales: `--model`, `--features`, `--data-dir`, `-v`/`-q`, `--version`. Ver `ufc <command> --help`.
-
-## Web UI
-
-Interfaz web local (React + FastAPI) con predicción de peleas, eventos, rankings Elo e historial.
-
-```bash
-pip install -e ".[web]"                       # una vez
 cd frontend && pnpm install && pnpm run build && cd ..
-
-ufc web                                       # http://localhost:8000
+ufc web                      # http://localhost:8000
 ```
 
-Desarrollo con hot reload (dos terminales):
+Hot reload (dos terminales):
 
 ```bash
-ufc web                                       # API en http://127.0.0.1:8000
-cd frontend && pnpm run dev                   # UI en http://localhost:5173
+ufc web                      # API en http://127.0.0.1:8000
+cd frontend && pnpm run dev  # UI en http://localhost:5173
 ```
 
-Docker (requiere tener el modelo entrenado, `models/*.pkl`):
+## Detalles técnicos
 
-```bash
-docker compose up --build                     # http://localhost:8000
-```
+### Datos
 
-## Pipeline (legacy scripts)
+Todo sale de ufcstats.com (Playwright, Chromium headless): unas 9.000 peleas y 2.800 peleadores al momento de escribir. El procesamiento es **cronológico** y desde `2012-01-01`; nada de lo que se calcula para un combate usa información posterior a su fecha.
 
-El proyecto procesa los datos en orden cronológico (sin usar información del futuro), desde combates el `2012-01-01`. Los scripts legacy siguen funcionando:
+- `data/fights.json` — peleas con estadísticas por peleador.
+- `data/fighters_cache.json` — estado acumulado por peleador.
+- `data/dataset.csv` — features + target, generado por `ufc data features`.
 
-```bash
-python src/scraping/build_events_index.py     # 1. índice de eventos → data/events_index.json (omite eventos no finalizados)
-python src/scraping/scrape_ufc.py             # 2. scrape de combates → data/fights.json, data/fighters_cache.json
-python src/feature_engineering.py             # 3. features → data/dataset.csv
-python src/train_model.py                     # 4. entrena el modelo
-python src/prediction/predict.py              # 5. predicción interactiva (SHAP)
-python src/prediction/predict_event.py --event "UFC 328: ..."   # 6. predicción de un evento
-python src/prediction/backtest.py --start 2015-01-01            # 7. backtest sin lookahead
-python src/prediction/predict_url.py "URL de evento de ufcstats" # 8. scrape + predicción de un evento
-python src/fighter_history.py                 # 9. historial Elo
-```
+Los scrapers son reanudables: `scrape_ufc.py` sólo procesa eventos con `"scrapped": false` en el índice.
 
-## Instalación (legacy sin `pip install -e .`)
+### Feature engineering
 
-```bash
-python -m venv .venv
-.venv/bin/activate               # Linux/macOS
-.venv/Scripts/activate           # Windows
-pip install -r requirements.txt
-playwright install chromium      # requerido por el scraper (pasos 1 y 2)
-```
+- **Sin lookahead:** los estados y priors se acumulan pelea a pelea, en orden cronológico.
+- **Elo** con K-factor variable por bandas de experiencia (96/64/40/24) y decaimiento por inactividad mayor a un año.
+- **Ventanas rodantes** sobre las últimas 5 peleas (variación de Elo, victorias, actividad).
+- **Bayesian shrinkage** de las estadísticas hacia priors poblacionales; las clases de peso con menos de 200 combates caen a `"global"`.
+- **Features compuestas** (diferenciales y ratios entre ambos peleadores) ajustadas por *gain*.
+- **Lados A/B aleatorios** por pelea, para que el modelo no aprenda sesgo de posición.
 
-Con instalación editable (`pip install -e .`) se recomienda usar `ufc` en lugar de `python src/...`. Todos los scripts se ejecutan desde la raíz del repositorio.
+La lógica vive en `src/fighter_engine.py` (fuente única de Elo, estados y armado de filas) y `src/stats_utils.py` (priors y shrinkage).
 
-## Predicción
-
-Todos los scripts de predicción promedian los resultados de ambos órdenes (A→B y B→A) para eliminar sesgo de orden.
-
-### Interactiva (`predict.py`)
-
-CLI interactiva con explicabilidad **SHAP**.
-
-```bash
-python src/prediction/predict.py --model models/ufc_stacking_ensemble.pkl --features models/ufc_stacking_ensemble_meta.pkl
-```
-
-### Por evento (`predict_event.py`)
-
-Genera un JSON con las probabilidades de ganador para cada combate de un evento.
-
-```bash
-python src/prediction/predict_event.py --event "UFC 328: ..."
-```
-
-- `--exact`: fuerza coincidencia exacta del nombre del evento.
-- `--model-path` / `--features-path`: rutas personalizadas a artefactos.
-
-Se filtran los combates posteriores a la fecha del evento antes de construir los estados — clave para evitar *lookahead*.
-
-### Backtest (`backtest.py`)
-
-Evalúa el modelo sobre un período histórico sin *lookahead*: por cada combate el modelo solo ve estados y priors construidos con combates anteriores.
-
-```bash
-python src/prediction/backtest.py --start 2015-01-01 [--end 2019-12-31]
-```
-
-- Omite peleas debut (detectadas por `debut_date` en el cache, con fallback a 0 peleas previas) y empates/sin resultado.
-- Reporta accuracy, AUC, log-loss y calibración por año.
-- `--model-path` / `--features-path`: rutas personalizadas a artefactos.
-
-### Desde URL (`predict_url.py`)
-
-Scrapea una página de evento de ufcstats (Playwright) y predice todos sus combates:
-
-```bash
-python src/prediction/predict_url.py "http://ufcstats.com/event-details/..."
-```
-
-- Muestra una tabla con probabilidades, rounds programados y el récord en UFC (W-L-D) de cada luchador.
-- Se omiten combates cuyos luchadores no estén en `data/fighters_cache.json` o con 0 peleas previas.
-- Luchadores con menos de 3 peleas previas se marcan con `*`.
-- Rounds: 5 para peleas titular (ícono de cinturón) y la primera pelea de la página; 3 en el resto.
-- El URL se puede pasar posicional o con `--url`; `--model-path` / `--features-path` para rutas personalizadas.
-
-## Arquitectura del modelo
+### El modelo: stacking ensemble
 
 `ChronologicalStackingEnsemble` (`src/ensemble_utils.py`):
 
-- **Base:** LightGBM + XGBoost + LogisticRegression (Pipeline: imputer → scaler → LR) con un meta-LR.
-- **Validación**: `TimeSeriesSplit(n_splits=5)` OOF.
-- **Metadata**: guarda `raw_feature_cols`, `cat_cols`, `numeric_cols`, `feature_cols_final`, `model_type="stacking"`.
-- **Target**: binario — probabilidad de que el luchador A gane.
-- **Calibración**: los calibradores (`isotonic` y `platt`) se ajustan sobre las probabilidades *out-of-fold* del stacking vía un `TimeSeriesSplit` anidado (sin *lookahead*); el mejor por log-loss en test se guarda en `model.calibrator_name`. `predict_proba` devuelve probabilidades calibradas; `predict` sigue umbralizando en 0.5.
+- **Base:** LightGBM + XGBoost + regresión logística (Pipeline `imputer → scaler → LR`).
+- **Meta:** una regresión logística entrenada sobre las predicciones *out-of-fold* de los tres modelos base, con `TimeSeriesSplit(n_splits=5)` para respetar el orden temporal.
+- **Búsqueda de hiperparámetros:** 50 trials aleatorios de LightGBM + 20 de XGBoost con *early stopping*.
+- **Target:** binario — probabilidad de que el peleador A gane.
+- **Split cronológico:** train / validación / test, sin mezclar fechas.
 
-### Features e ingeniería
+Al predecir, el modelo corre la pelea en ambos órdenes (A→B y B→A) y promedia, para eliminar el sesgo de orden.
 
-- Combos procesados **cronológicamente** sin *lookahead*; los priors se acumulan incrementalmente.
-- Lados A/B se asignan **al azar** por combate (`random.seed(42)`).
-- *Bayesian shrinkage* hacia priors poblacionales; clases de peso con < 200 combos caen a `"global"`.
-- Elo con K-factor variable (96/64/40/24 por bandas de experiencia) y decaimiento por inactividad > 1 año.
+### Calibración
 
-## Deploy (Vercel · Container Runtime)
+- Se ajustan dos calibradores, **isotonic** y **platt**, sobre las probabilidades *out-of-fold* del ensemble, usando un `TimeSeriesSplit` anidado (otra vez, sin lookahead).
+- Se comparan en el set de test por **log loss** y el ganador se guarda en `model.calibrator_name` (vía `PlattCalibrator` en `ensemble_utils.py`).
+- `predict_proba` devuelve probabilidades **calibradas**; `predict` sigue umbralizando en 0.5.
 
-- **Importar el repo en Vercel:** con el `Dockerfile` en la raíz el proyecto toma el preset *Container* automáticamente; si no, `vercel project update --framework container --yes`.
-- **`PORT=8000` obligatorio** en Settings → Environment Variables: Vercel rutea al puerto 80 por defecto y el contenedor corre como usuario `app` (no puede bindear 80), por eso el server toma `$PORT` con fallback 8000 (`ufc web --host 0.0.0.0`).
-- **Escala a cero** a los 5 min sin tráfico: el primer request tras ese lapso paga el arranque en frío (imagen grande + carga de datos/modelo).
-- **Redeploy:** cada push a `main` redeploya; el workflow `retrain-model` (nuevo) commitea un modelo reentrenado después de `weekly-data-update`.
-- **Artefactos de `models/` versionados** porque el build de la imagen los necesita (`COPY models ./models`).
-- **`retrain-model` usa `workflow_run`**: sólo se activa cuando el archivo está en la rama por defecto (`main`); hasta entonces se puede lanzar a mano con `workflow_dispatch`.
+### Explicabilidad
+
+`ufc predict fight --explain` usa `shap.TreeExplainer` sobre el LightGBM base y devuelve las features que más empujaron la predicción, ordenadas por valor absoluto. El vector SHAP que se muestra corresponde al orden que favoreció al ganador.
+
+### Evaluación
+
+`ufc backtest` reconstruye el estado de cada peleador usando sólo combates anteriores a la fecha del evento y reporta accuracy, AUC, log loss y calibración por año. Omite debuts, empates y sin resultado. Las métricas del último entrenamiento quedan guardadas en `models/ufc_stacking_ensemble_meta.pkl`.
+
+### API y frontend
+
+- **Backend:** FastAPI (`src/web/app.py`). Al arrancar carga datos y modelo una sola vez (`src/web/service.py`) y responde desde memoria. Las predicciones usan el mismo camino que la CLI (`fighter_engine.predict_fight`), así que API y CLI nunca divergen.
+- **Endpoints:** `/api/health`, `/api/fighters`, `/api/predict/fight`, `/api/predict/event`, `/api/events`, `/api/events/history`, `/api/rankings`, `/api/fighter`, `/api/model`.
+- **Frontend:** React 19 + Vite + Tailwind 4 + TanStack Query, con páginas de pelea, peleador, rankings, historial y modelo.
+
+### Automatización
+
+- `weekly-data-update` (domingo 06:00 UTC) scrapea eventos nuevos, regenera `dataset.csv` y commitea `data/`.
+- El modelo se reentrena a mano cuando hace falta: `ufc train` (es lento) y después se commitean los artefactos de `models/`.
+
+### Estructura
+
+```
+src/
+  scraping/            Playwright: índice de eventos y combates
+  feature_engineering.py
+  train_model.py       búsqueda de hiperparámetros + stacking + calibración
+  fighter_engine.py    Elo, estados, features y predict_fight (fuente única)
+  ensemble_utils.py    ChronologicalStackingEnsemble + calibradores
+  prediction/          predicción, eventos, URLs y backtest
+  web/                 FastAPI + servicio en memoria
+  cli/                 comandos `ufc`
+frontend/              React + Vite (SPA servida por FastAPI)
+data/                  artefactos scrapeados (generados)
+models/                modelo entrenado (versionado)
+tests/                 pytest
+.github/workflows/     actualización de datos
+```
+
+### Tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
