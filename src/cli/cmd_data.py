@@ -22,7 +22,13 @@ from fighter_engine import (
     compute_feature_diffs,
     compute_stats_from_state,
 )
-from scraping.build_events_index import EVENTS_URL, fetch_page, parse_events
+from scraping.build_events_index import (
+    EVENTS_URL,
+    canonical_event_url,
+    fetch_page,
+    merge_events,
+    parse_events,
+)
 from stats_utils import COMPOSITE_GROUPS, COMPOSITE_SIGNS, PriorAccumulator
 from stats_utils import load_fighter_cache as _load_cache
 from stats_utils import load_fights as _load_fights
@@ -36,26 +42,22 @@ def handle_build_index(args):
     print(f"Building events index from {EVENTS_URL} ...")
     print(f"Output: {events_path}")
 
-    # Load existing
-    existing = {}
-    if events_path.exists():
-        try:
-            with open(events_path, "r", encoding="utf-8") as f:
-                for ev in json.load(f):
-                    existing[ev["url"]] = ev
-        except Exception:
-            existing = {}
+    # Load existing (may contain absolute/relative duplicates: merge reconciles them).
+    # A corrupt index aborts instead of being overwritten with `scrapped: false`.
+    try:
+        existing = scrape_mod.load_events_index(str(events_path))
+    except ValueError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 1
+
+    existing_keys = {canonical_event_url(ev.get("url", "")) for ev in existing}
 
     html = asyncio.run(fetch_page(EVENTS_URL))
     events = parse_events(html)
 
-    new_count = 0
-    for ev in events:
-        if ev["url"] not in existing:
-            existing[ev["url"]] = ev
-            new_count += 1
+    merged = merge_events(existing, events)
+    new_count = len(merged) - len(existing_keys - {""})
 
-    merged = sorted(existing.values(), key=lambda e: e["date"])
     with open(events_path, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
 
@@ -79,12 +81,14 @@ def handle_scrape(args):
     scrape_mod.FIGHTERS_CACHE_PATH = str(cache_path)
 
     # Load events to compute limited pending
-    try:
-        with open(events_path, "r", encoding="utf-8") as f:
-            events = json.load(f)
-    except FileNotFoundError:
+    if not events_path.exists():
         print(f"error: events index not found at {events_path}", file=sys.stderr)
         print("  Run `ufc data build-index` first.", file=sys.stderr)
+        return 1
+    try:
+        events = scrape_mod.load_events_index(str(events_path))
+    except ValueError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
 
     if args.force:
@@ -110,19 +114,24 @@ def handle_scrape(args):
 
     # No limit/force: delegate to original main (which handles its own pending)
     try:
-        asyncio.run(scrape_mod.main())
+        rc = asyncio.run(scrape_mod.main())
     finally:
         scrape_mod.EVENTS_PATH = orig_events
         scrape_mod.FIGHTS_PATH = orig_fights
         scrape_mod.FIGHTERS_CACHE_PATH = orig_cache
-    return 0
+    return rc or 0
 
 
 def _run_limited_scrape(events_path, fights_path, cache_path, limit, force):
     """Run scrape for a limited subset, reusing scrape_ufc helpers."""
 
-    # Load data
-    events = scrape_mod.load_json(str(events_path))
+    # Load data; reconcile any legacy duplicate/relative URLs first so pending
+    # counts and `scrapped` flags refer to one canonical entry per event.
+    try:
+        events = merge_events(scrape_mod.load_events_index(str(events_path)), [])
+    except ValueError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 1
     fights = scrape_mod.load_json(str(fights_path))
     fighters_cache = scrape_mod.load_json(str(cache_path))
     if not fighters_cache:
@@ -167,7 +176,7 @@ def _run_limited_scrape(events_path, fights_path, cache_path, limit, force):
                 for ei, event in enumerate(pending):
                     name = event["name"]
                     date = event["date"]
-                    url = event["url"]
+                    url = canonical_event_url(event["url"])
                     outer.set_description(f"Events: {name[:55]}")
                     tqdm.write(f"\nProcessing event: {name} ({date})")
                     try:

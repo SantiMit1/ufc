@@ -22,7 +22,7 @@ ufc info [--json]                  # data/model status
 Global flags: `--model`, `--features`, `--data-dir`, `-v`/`-q`, `--version`. Legacy `python src/...` scripts remain functional (see below).
 
 ## Pipeline (sequential) — legacy
-1. `python src/scraping/build_events_index.py` → `data/events_index.json` (skips upcoming/unfinished events)
+1. `python src/scraping/build_events_index.py` → `data/events_index.json` (URLs canonicalized to absolute form, index self-heals by deduplicating on event hash; skips upcoming/unfinished events)
 2. `python src/scraping/scrape_ufc.py` → `data/fights.json`, `data/fighters_cache.json`
 3. `python src/feature_engineering.py` → `data/dataset.csv`
 4. `python src/train_model.py` → `models/ufc_stacking_ensemble.pkl` + `_meta.pkl` + feature importance PNG (run manually; also fits isotonic/Platt probability calibrators on nested-CV OOF and picks the best by test log loss — slow)
@@ -48,7 +48,7 @@ python src/feature_engineering.py
 - Scraper needs `playwright install chromium` before first run (both `build_events_index.py` and `scrape_ufc.py` use Playwright async headless Chromium).
 - Scrapers are resumable: `scrape_ufc.py` only processes events with `"scrapped": false` in `data/events_index.json`, flipping the flag per event; `build_events_index.py` preserves existing entries.
 - Step 4 runs 50 random LightGBM + 20 random XGBoost hyperparameter trials (early stopping), then a nested-CV pass to calibrate probabilities — slow; run it manually and let it finish. Calibrators are fitted on out-of-fold stacking probabilities via an outer `TimeSeriesSplit(n_splits=5)` (no lookahead); `isotonic` and `platt` (`PlattCalibrator` in `ensemble_utils.py`) are compared on the test set by log loss and the winner is stored on the model (`model.calibrator_name`). `predict_proba` returns calibrated probabilities; `predict` still thresholds at 0.5.
-- Model artifacts (`models/ufc_stacking_ensemble*.pkl` + the feature-importance PNG) are committed as regular git blobs — the Docker image build needs them; the repo does not use Git LFS. Tests live in `tests/` (pytest) and the frontend has `pnpm typecheck`.
+- Model artifacts (`models/ufc_stacking_ensemble*.pkl` + the feature-importance PNG) are committed as regular git blobs — the Docker image build needs them; the repo does not use Git LFS. The frontend has `pnpm typecheck`.
 
 ## Architecture
 

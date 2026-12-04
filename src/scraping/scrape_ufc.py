@@ -3,12 +3,18 @@ import json
 import os
 import random
 import re
+import sys
 import time
 from datetime import datetime
 
 from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright
 from tqdm import tqdm
+
+try:
+    from scraping.build_events_index import canonical_event_url, merge_events
+except ImportError:  # running as a script: python src/scraping/scrape_ufc.py
+    from build_events_index import canonical_event_url, merge_events
 
 EVENTS_PATH = "data/events_index.json"
 FIGHTS_PATH = "data/fights.json"
@@ -25,12 +31,32 @@ def load_json(path):
     return json.loads(content)
 
 
+def load_events_index(path):
+    """Load the events index without ever silently resetting progress.
+
+    A missing (or empty) file yields an empty index. A file that exists but
+    cannot be parsed raises ``ValueError`` so callers abort instead of
+    overwriting ~800 ``scrapped: false`` entries. The message is built here so
+    every caller reports the same thing.
+    """
+    if not os.path.exists(path):
+        return []
+    try:
+        return load_json(path)
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"events index at {path} is corrupt ({exc}); refusing to overwrite it. "
+            "Fix or delete the file, then re-run `ufc data build-index`."
+        ) from exc
+
+
 def save_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
 async def fetch_page(context, url, label=""):
+    url = canonical_event_url(url)
     page = await context.new_page()
     try:
         await page.goto(url, wait_until="commit", timeout=30000)
@@ -479,7 +505,14 @@ def enrich_fight_with_fighter_data(fight, fighters_cache):
 
 
 async def main():
-    events = load_json(EVENTS_PATH)
+    try:
+        # Reconcile legacy duplicate/relative URLs in memory so a plain
+        # `ufc data scrape` also self-heals the index (per-event saves persist
+        # the reconciled shape).
+        events = merge_events(load_events_index(EVENTS_PATH), [])
+    except ValueError as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 1
     fights = load_json(FIGHTS_PATH)
     fighters_cache = load_json(FIGHTERS_CACHE_PATH)
 
@@ -623,4 +656,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    raise SystemExit(asyncio.run(main()))

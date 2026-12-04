@@ -135,13 +135,5 @@ src/
 frontend/              React + Vite (SPA servida por FastAPI)
 data/                  artefactos scrapeados (generados)
 models/                modelo entrenado (versionado)
-tests/                 pytest
 .github/workflows/     actualización de datos
-```
-
-### Tests
-
-```bash
-pip install -e ".[dev]"
-pytest
 ```

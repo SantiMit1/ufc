@@ -54,10 +54,6 @@ web = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
 ]
-dev = [
-  "pytest>=8",
-  "httpx>=0.27",
-]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -66,5 +62,3 @@ py-modules = ["config", "ensemble_utils", "fighter_engine", "fighter_history", "
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
