@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
 const NAV = [
+  { to: '/', label: 'Próximo' },
   { to: '/pelea', label: 'Pelea' },
   { to: '/historial', label: 'Historial' },
   { to: '/rankings', label: 'Rankings' },
@@ -29,6 +30,7 @@ export default function Layout() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={item.to === '/'}
                 className={({ isActive }) =>
                   `whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                     isActive

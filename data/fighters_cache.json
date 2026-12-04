@@ -22269,5 +22269,45 @@
     "stance": "Orthodox",
     "dob": "1995-08-07",
     "debut_date": "2026-11-21"
+  },
+  "Akbar Abdullaev": {
+    "height_cm": 175,
+    "weight_lbs": 155,
+    "reach_cm": 178,
+    "stance": "Orthodox",
+    "dob": "1997-09-21",
+    "debut_date": "2026-12-05"
+  },
+  "Ivan Gnizditskiy": {
+    "height_cm": 188,
+    "weight_lbs": 205,
+    "reach_cm": 188,
+    "stance": "Orthodox",
+    "dob": "1996-05-10",
+    "debut_date": "2026-12-05"
+  },
+  "Modestino Rodrigues": {
+    "height_cm": 190,
+    "weight_lbs": 185,
+    "reach_cm": 196,
+    "stance": "Orthodox",
+    "dob": "2003-10-09",
+    "debut_date": "2026-12-05"
+  },
+  "Matthieu Letho-Duclos": {
+    "height_cm": 190,
+    "weight_lbs": 185,
+    "reach_cm": 193,
+    "stance": "Orthodox",
+    "dob": "1995-04-04",
+    "debut_date": "2026-12-05"
+  },
+  "Anvarbek Daniyalbekov": {
+    "height_cm": 188,
+    "weight_lbs": 185,
+    "reach_cm": 193,
+    "stance": "Orthodox",
+    "dob": "1995-05-27",
+    "debut_date": "2026-12-05"
   }
 }

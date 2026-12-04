@@ -6,6 +6,7 @@ import type {
   FighterSearchItem,
   HealthResponse,
   ModelInfo,
+  NextEventResponse,
   RankingsResponse,
 } from '../types'
 
@@ -102,6 +103,8 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+
+  nextEvent: () => request<NextEventResponse>('/events/next'),
 
   listHistory: (query: string) =>
     request<EventListResponse>(`/events/history${qs({ q: query, limit: 2000 })}`),

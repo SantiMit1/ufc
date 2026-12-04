@@ -14,6 +14,7 @@ from playwright.async_api import async_playwright
 from tqdm import tqdm
 
 import scraping.scrape_ufc as scrape_mod
+import scraping.scrape_upcoming
 from cli._common import get_events_path, resolve_paths
 from config import BASE_DIR, CUTOFF_DATE
 from fighter_engine import (
@@ -120,6 +121,16 @@ def handle_scrape(args):
         scrape_mod.FIGHTS_PATH = orig_fights
         scrape_mod.FIGHTERS_CACHE_PATH = orig_cache
     return rc or 0
+
+
+def handle_scrape_upcoming(args):
+    """Scrape the next scheduled event (fights without results)."""
+    _, cache_path, _, _, _ = resolve_paths(args)
+    upcoming_path = cache_path.parent / "upcoming_event.json"
+
+    print(f"Scraping next scheduled event -> {upcoming_path}")
+    rc = asyncio.run(scraping.scrape_upcoming.run(upcoming_path, cache_path))
+    return rc
 
 
 def _run_limited_scrape(events_path, fights_path, cache_path, limit, force):

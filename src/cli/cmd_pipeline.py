@@ -1,11 +1,16 @@
 """Pipeline command."""
-from cli.cmd_data import handle_build_index, handle_features, handle_scrape
+from cli.cmd_data import (
+    handle_build_index,
+    handle_features,
+    handle_scrape,
+    handle_scrape_upcoming,
+)
 
 
 def handle_pipeline(args):
 
     print("=" * 60)
-    print("  PIPELINE: build-index -> scrape -> features")
+    print("  PIPELINE: build-index -> scrape -> features -> upcoming")
     print("=" * 60)
 
     # Step 1: build-index
@@ -52,8 +57,29 @@ def handle_pipeline(args):
         print(f"features failed with code {rc}", file=__import__("sys").stderr)
         return rc
 
+    # Step 4: upcoming event (not critical — never aborts the pipeline)
+    print("\n[4/4] data scrape-upcoming")
+    class _UpcomingArgs:
+        pass
+    uargs = _UpcomingArgs()
+    uargs.data_dir = getattr(args, "data_dir", None)
+    uargs.model = getattr(args, "model", None)
+    uargs.features = getattr(args, "features", None)
+    uargs.verbose = getattr(args, "verbose", False)
+    uargs.quiet = getattr(args, "quiet", False)
+    try:
+        rc = handle_scrape_upcoming(uargs)
+    except Exception as e:
+        rc = 1
+        print(f"[WARN] scrape-upcoming raised: {e}", file=__import__("sys").stderr)
+    if rc != 0:
+        print(
+            f"[WARN] scrape-upcoming failed with code {rc} (continuing: the file is not critical)",
+            file=__import__("sys").stderr,
+        )
+
     if not getattr(args, "skip_train", False):
-        print("\n[4/4] train")
+        print("\n[train]")
         print("  Note: training is slow (50 LGB + 20 XGB trials). Use --skip-train to skip, or run `ufc train --quick` separately.")
         print("  Skipping train (run `ufc train` manually). Use `ufc train` to train the model.")
     else:

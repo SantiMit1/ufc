@@ -42,6 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f data/upcoming_event.json ] && git add data/upcoming_event.json || true
           git add data/events_index.json data/fights.json data/fighters_cache.json data/dataset.csv
           if git diff --staged --quiet; then
             echo "No changes to commit"

@@ -82,6 +82,9 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         cache_path=_path_from_env("UFC_WEB_CACHE_PATH", FIGHTERS_CACHE_PATH),
         model_path=_path_from_env("UFC_WEB_MODEL_PATH", MODEL_PATH),
         features_path=_path_from_env("UFC_WEB_FEATURES_PATH", FEATURE_COLS_PATH),
+        upcoming_path=_path_from_env(
+            "UFC_WEB_UPCOMING_PATH", FIGHTS_PATH.parent / "upcoming_event.json"
+        ),
     )
 
     @app.middleware("http")
@@ -179,6 +182,10 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         exact: bool = False,
     ):
         return request.app.state.service.predict_event(name, date, exact=exact)
+
+    @app.get("/api/events/next")
+    def next_event(request: Request):
+        return request.app.state.service.next_event()
 
     @app.get("/api/rankings")
     def rankings(

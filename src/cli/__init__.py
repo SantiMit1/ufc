@@ -15,7 +15,12 @@ except ImportError:
     import cli._common  # noqa: F401
 
 from cli.cmd_backtest import handle_backtest
-from cli.cmd_data import handle_build_index, handle_features, handle_scrape
+from cli.cmd_data import (
+    handle_build_index,
+    handle_features,
+    handle_scrape,
+    handle_scrape_upcoming,
+)
 from cli.cmd_history import handle_history
 from cli.cmd_info import handle_info
 from cli.cmd_pipeline import handle_pipeline
@@ -62,6 +67,9 @@ def build_parser():
     p_feat = data_sub.add_parser("features", help="build dataset.csv from fights")
     p_feat.add_argument("--seed", type=int, default=42, help="random seed for A/B assignment (default: 42)")
     p_feat.set_defaults(func=_handle_data_features)
+
+    p_up = data_sub.add_parser("scrape-upcoming", help="scrape next scheduled event (fights without results)")
+    p_up.set_defaults(func=_handle_data_scrape_upcoming)
 
     # --- train ---
     p_train = sub.add_parser("train", help="train stacking ensemble")
@@ -147,6 +155,10 @@ def _handle_data_scrape(args):
 
 def _handle_data_features(args):
     return handle_features(args)
+
+
+def _handle_data_scrape_upcoming(args):
+    return handle_scrape_upcoming(args)
 
 
 def _handle_train(args):

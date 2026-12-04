@@ -4,13 +4,15 @@ import FightPage from './pages/FightPage'
 import FighterPage from './pages/FighterPage'
 import HistoryPage from './pages/HistoryPage'
 import ModelPage from './pages/ModelPage'
+import NextEventPage from './pages/NextEventPage'
 import RankingsPage from './pages/RankingsPage'
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<FightPage />} />
+        <Route index element={<NextEventPage />} />
+        <Route path="/proximo" element={<NextEventPage />} />
         <Route path="/pelea" element={<FightPage />} />
         <Route path="/historial" element={<HistoryPage />} />
         <Route path="/rankings" element={<RankingsPage />} />

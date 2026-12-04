@@ -40,6 +40,7 @@ from web.rankings import (
     build_ranking_records,
     rankings_payload,
 )
+from web.upcoming import load_upcoming_event
 
 
 class NotFoundError(Exception):
@@ -168,11 +169,16 @@ class PredictorService:
         cache_path: Path | str = FIGHTERS_CACHE_PATH,
         model_path: Path | str = MODEL_PATH,
         features_path: Path | str = FEATURE_COLS_PATH,
+        upcoming_path: Path | str | None = None,
     ):
         self.fights_path = Path(fights_path)
         self.cache_path = Path(cache_path)
         self.model_path = Path(model_path)
         self.features_path = Path(features_path)
+        self.upcoming_path = (
+            Path(upcoming_path) if upcoming_path
+            else self.fights_path.parent / "upcoming_event.json"
+        )
 
         self.fights: list = []
         self.cache: dict = {}
@@ -191,6 +197,7 @@ class PredictorService:
 
         self._lock = threading.RLock()
         self._event_cache: OrderedDict = OrderedDict()
+        self._upcoming_cache: OrderedDict = OrderedDict()
         self._profile_cache: OrderedDict = OrderedDict()
         self._inflight_locks: dict[tuple, threading.Lock] = {}
         self._shap_explainer = None
@@ -617,6 +624,40 @@ class PredictorService:
             )
 
         return self._cached(self._event_cache, key, ("event",) + key, compute, 30)
+
+    def next_event(self) -> dict:
+        """Predict the locally scraped upcoming card (fights without results)."""
+        payload = load_upcoming_event(self.upcoming_path)
+        if not payload:
+            return {"available": False, "reason": "Todavía no hay un evento próximo scrapeado."}
+        fights = payload.get("fights") or []
+        event_date = payload.get("event_date") or ""
+        if not fights or not event_date:
+            return {"available": False, "reason": "Todavía no hay un evento próximo scrapeado."}
+        event_name = payload.get("event_name") or ""
+
+        def compute() -> dict:
+            return compute_event_predictions(
+                self.fights, self.cache, self.model, self.feature_meta,
+                event_name, event_date, event_fights=fights,
+            )
+
+        result = self._cached(
+            self._upcoming_cache,
+            (event_name, event_date, payload.get("scraped_at")),
+            ("upcoming", event_name, event_date),
+            compute,
+            2,
+        )
+        return {
+            "available": True,
+            "event": result["event"],
+            "date": result["date"],
+            "scraped_at": payload.get("scraped_at"),
+            "n_fights": result["n_fights"],
+            "predictions": result["predictions"],
+            "skipped": result["skipped"],
+        }
 
     def _cached(self, cache: OrderedDict, cache_key, inflight_key: tuple,
                 factory, maxsize: int):

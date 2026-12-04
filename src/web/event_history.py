@@ -36,15 +36,22 @@ def compute_event_predictions(
     feature_meta: dict,
     event_name: str,
     event_date: str,
+    event_fights: list | None = None,
 ) -> dict:
-    """Predict every fight of ``event_name`` on ``event_date`` without lookahead."""
+    """Predict every fight of ``event_name`` on ``event_date`` without lookahead.
+
+    ``event_fights`` lets callers predict a card that is not part of ``fights``
+    (e.g. an upcoming event); the historical context is still built from
+    ``fights`` so future fights never leak into the states.
+    """
     event_dt = datetime.strptime(event_date, "%Y-%m-%d")
     fighter_states, priors = build_historical_context(fights, fighters_cache, event_dt)
 
-    event_fights = [
-        f for f in fights
-        if f.get("event_name") == event_name and f.get("event_date") == event_date
-    ]
+    if event_fights is None:
+        event_fights = [
+            f for f in fights
+            if f.get("event_name") == event_name and f.get("event_date") == event_date
+        ]
 
     predictions: list[dict] = []
     skipped: list[dict] = []

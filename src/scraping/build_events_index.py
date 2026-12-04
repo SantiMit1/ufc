@@ -8,6 +8,7 @@ from bs4 import BeautifulSoup
 from playwright.async_api import async_playwright
 
 EVENTS_URL = "http://ufcstats.com/statistics/events/completed?page=all"
+UPCOMING_EVENTS_URL = "http://ufcstats.com/statistics/events/upcoming"
 OUTPUT_PATH = "data/events_index.json"
 
 
@@ -86,7 +87,7 @@ async def fetch_page(url: str) -> str:
     return content
 
 
-def parse_events(html: str) -> list[dict]:
+def parse_events(html: str, include_future: bool = False) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
 
     events = []
@@ -105,9 +106,13 @@ def parse_events(html: str) -> list[dict]:
         td0_text = tds[0].get_text(strip=True)
         date_str = td0_text.replace(name, "", 1).strip()
 
-        dt = datetime.strptime(date_str, "%B %d, %Y")
+        try:
+            dt = datetime.strptime(date_str, "%B %d, %Y")
+        except ValueError:
+            # Empty/placeholder dates (e.g. unscheduled cards) are skipped.
+            continue
 
-        if dt.date() > date.today():
+        if not include_future and dt.date() > date.today():
             continue
 
         events.append({

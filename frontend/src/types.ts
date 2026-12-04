@@ -125,6 +125,26 @@ export interface EventPayload {
   metrics: EventMetrics
 }
 
+export interface NextEventPrediction {
+  fighter_a: string
+  fighter_b: string
+  category: string
+  prob_a: number
+  prob_b: number
+  favorite: string
+}
+
+export interface NextEventResponse {
+  available: boolean
+  reason?: string
+  event?: string
+  date?: string
+  scraped_at?: string
+  n_fights?: number
+  predictions?: NextEventPrediction[]
+  skipped?: { fighter_a: string; fighter_b: string; category: string; reason: string }[]
+}
+
 export interface EventListResponse {
   total: number
   items: EventItem[]
