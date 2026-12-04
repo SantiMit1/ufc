@@ -37,7 +37,7 @@ def handle_web(args) -> int:
     host = args.host
     port = args.port
     display_host = "localhost" if host in ("0.0.0.0", "127.0.0.1") else host
-    print(f"[web] arrancando en http://{display_host}:{port}  (API docs en /docs)")
+    print(f"[web] arrancando en http://{display_host}:{port}")
     uvicorn.run(
         "web.app:app",
         host=host,

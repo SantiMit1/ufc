@@ -41,19 +41,6 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
-
-          <div className="ml-auto hidden items-center gap-2 text-xs text-slate-500 sm:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            modelo local
-            <a
-              className="ml-1 rounded-md border border-slate-800 px-2 py-1 text-slate-400 transition hover:border-slate-600 hover:text-slate-200"
-              href="/docs"
-              target="_blank"
-              rel="noreferrer"
-            >
-              API
-            </a>
-          </div>
         </div>
       </header>
 

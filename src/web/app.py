@@ -73,6 +73,9 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         description="Predicciones, rankings Elo e historial de eventos del modelo UFC.",
         version="0.1.0",
         lifespan=lifespan,
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
     )
     app.state.service = service or PredictorService(
         fights_path=_path_from_env("UFC_WEB_FIGHTS_PATH", FIGHTS_PATH),
@@ -210,6 +213,8 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
     def spa(full_path: str):
         if full_path == "api" or full_path.startswith("api/"):
             return JSONResponse(status_code=404, content={"detail": "Ruta no encontrada"})
+        if full_path in ("docs", "redoc", "openapi.json"):
+            return JSONResponse(status_code=404, content={"detail": "No encontrado"})
         if full_path:
             dist_root = FRONTEND_DIST.resolve()
             candidate = (FRONTEND_DIST / full_path).resolve()
@@ -225,7 +230,6 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
             "<pre>cd frontend\npnpm install\npnpm run build</pre>"
             "<p>O usa el servidor de desarrollo: <code>pnpm run dev</code> y abre "
             "<a href='http://localhost:5173'>http://localhost:5173</a>.</p>"
-            "<p>API docs: <a href='/docs'>/docs</a></p>"
             "</body></html>",
             status_code=200,
         )
