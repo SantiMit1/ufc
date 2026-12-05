@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import EventList, { eventKey } from '../components/EventList'
 import ProbabilityBar from '../components/ProbabilityBar'
 import { ErrorBox, Metric, Section, Spinner } from '../components/ui'
@@ -133,12 +134,18 @@ export default function HistoryPage() {
                               }
                             >
                               <td>
-                                <span className={`block text-sm ${winnerIsA ? 'font-semibold text-emerald-300' : 'text-slate-300'}`}>
+                                <Link
+                                  to={`/peleador?name=${encodeURIComponent(prediction.fighter_a)}`}
+                                  className={`block text-sm transition ${winnerIsA ? 'font-semibold text-emerald-300 hover:text-emerald-300' : 'text-slate-300 hover:text-slate-100'}`}
+                                >
                                   {prediction.fighter_a}
-                                </span>
-                                <span className={`block text-sm ${!winnerIsA && prediction.has_result ? 'font-semibold text-emerald-300' : 'text-slate-300'}`}>
+                                </Link>
+                                <Link
+                                  to={`/peleador?name=${encodeURIComponent(prediction.fighter_b)}`}
+                                  className={`block text-sm transition ${!winnerIsA && prediction.has_result ? 'font-semibold text-emerald-300 hover:text-emerald-300' : 'text-slate-300 hover:text-slate-100'}`}
+                                >
                                   {prediction.fighter_b}
-                                </span>
+                                </Link>
                               </td>
                               <td className="text-xs text-slate-400">{prediction.category}</td>
                               <td>
@@ -151,11 +158,21 @@ export default function HistoryPage() {
                                 />
                               </td>
                               <td className={`text-xs font-medium ${favoriteIsA ? 'text-emerald-300' : 'text-sky-300'}`}>
-                                {prediction.favorite}
+                                <Link
+                                  to={`/peleador?name=${encodeURIComponent(prediction.favorite)}`}
+                                  className="transition hover:underline"
+                                >
+                                  {prediction.favorite}
+                                </Link>
                               </td>
                               <td className="text-xs">
                                 {prediction.has_result ? (
-                                  <span className="font-medium text-slate-100">{prediction.winner}</span>
+                                  <Link
+                                    to={`/peleador?name=${encodeURIComponent(prediction.winner)}`}
+                                    className="font-medium text-slate-100 transition hover:text-emerald-300"
+                                  >
+                                    {prediction.winner}
+                                  </Link>
                                 ) : (
                                   <span className="text-slate-500">
                                     {resultLabel(prediction.winner)}

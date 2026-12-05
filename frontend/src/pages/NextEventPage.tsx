@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
 import { EmptyState, ErrorBox, Section, Spinner } from '../components/ui'
 import { api } from '../api/client'
 
@@ -64,11 +65,28 @@ export default function NextEventPage() {
                   {predictions.map((prediction, index) => (
                     <tr key={`${prediction.fighter_a}-${prediction.fighter_b}-${index}`}>
                       <td>
-                        <span className="block text-sm text-slate-300">{prediction.fighter_a}</span>
-                        <span className="block text-sm text-slate-300">{prediction.fighter_b}</span>
+                        <Link
+                          to={`/peleador?name=${encodeURIComponent(prediction.fighter_a)}`}
+                          className="block text-sm text-slate-300 transition hover:text-emerald-300"
+                        >
+                          {prediction.fighter_a}
+                        </Link>
+                        <Link
+                          to={`/peleador?name=${encodeURIComponent(prediction.fighter_b)}`}
+                          className="block text-sm text-slate-300 transition hover:text-emerald-300"
+                        >
+                          {prediction.fighter_b}
+                        </Link>
                       </td>
                       <td className="text-xs text-slate-400">{prediction.category}</td>
-                      <td className="text-xs font-medium text-emerald-300">{prediction.favorite}</td>
+                      <td className="text-xs font-medium text-emerald-300">
+                        <Link
+                          to={`/peleador?name=${encodeURIComponent(prediction.favorite)}`}
+                          className="transition hover:underline"
+                        >
+                          {prediction.favorite}
+                        </Link>
+                      </td>
                       <td className="text-right text-sm font-semibold tabular-nums text-slate-100">
                         {(Math.max(prediction.prob_a, prediction.prob_b) * 100).toFixed(1)}%
                       </td>
