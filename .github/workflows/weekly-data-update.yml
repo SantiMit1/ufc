@@ -31,6 +31,10 @@ jobs:
       - name: Run data pipeline (event index -> scrape new events -> features)
         run: timeout 330m ufc pipeline --skip-train || true
 
+      - name: Scrape next scheduled event
+        if: always()
+        run: timeout 30m ufc data scrape-upcoming || true
+
       - name: Get last scraped event
         id: last_event
         if: always()

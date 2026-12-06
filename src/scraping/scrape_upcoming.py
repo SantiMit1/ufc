@@ -16,10 +16,10 @@ from playwright.async_api import async_playwright
 
 try:
     from scraping import scrape_ufc
-    from scraping.build_events_index import UPCOMING_EVENTS_URL, fetch_page, parse_events
+    from scraping.build_events_index import UPCOMING_EVENTS_URL, parse_events
 except ImportError:  # running as a script: python src/scraping/scrape_upcoming.py
     import scrape_ufc
-    from build_events_index import UPCOMING_EVENTS_URL, fetch_page, parse_events
+    from build_events_index import UPCOMING_EVENTS_URL, parse_events
 
 try:
     from config import BASE_DIR, FIGHTERS_CACHE_PATH
@@ -87,30 +87,35 @@ def _load_cache(cache_path: Path) -> dict:
     return cache if isinstance(cache, dict) else {}
 
 
+async def _fetch_listing(context, events_url, attempts=3):
+    """Fetch the upcoming-events listing, retrying past the anti-bot challenge.
+
+    ufcstats may serve a JS challenge ("Checking your browser…") that yields a
+    tiny page with no table rows. Reuses ``scrape_ufc.fetch_page`` (the same
+    path all other scrapes use) so the challenge cookies stick to ``context``.
+    """
+    for attempt in range(1, attempts + 1):
+        try:
+            html = await scrape_ufc.fetch_page(context, events_url, "upcoming-list")
+        except Exception as e:
+            html = None
+            print(f"[WARN] upcoming-list attempt {attempt}/{attempts}: {e}")
+        if html and len(html) > 1000:
+            try:
+                events = parse_events(html, include_future=True)
+            except Exception:
+                events = []
+            if events:
+                return html
+        if attempt < attempts:
+            print(f"[WARN] upcoming-list attempt {attempt}/{attempts} empty; retrying")
+            await asyncio.sleep(2 * attempt)
+    return None
+
+
 async def run(upcoming_path, cache_path, events_url=UPCOMING_EVENTS_URL) -> int:
     upcoming_path = Path(upcoming_path)
     cache_path = Path(cache_path)
-
-    try:
-        html = await fetch_page(events_url)
-        events = parse_events(html, include_future=True)
-        today = date.today()
-        future = [e for e in events if e.get("date") and e["date"] >= today.isoformat()]
-        if not future:
-            if not events and html and len(html) > 1000:
-                print(
-                    f"[WARN] upcoming: no rows parsed from {events_url}; "
-                    "possible markup change"
-                )
-            print(f"No upcoming events found at {events_url}")
-            _save_payload(upcoming_path, _empty_payload())
-            return 0
-        event = min(future, key=lambda e: e["date"])
-    except Exception as e:
-        print(f"[WARN] Could not list upcoming events: {e}")
-        return 1
-
-    print(f"Next event: {event['name']} ({event['date']})")
 
     cache = _load_cache(cache_path)
 
@@ -119,6 +124,22 @@ async def run(upcoming_path, cache_path, events_url=UPCOMING_EVENTS_URL) -> int:
             browser = await p.chromium.launch(headless=True)
             context = await browser.new_context(user_agent=USER_AGENT)
             try:
+                html = await _fetch_listing(context, events_url)
+                if not html:
+                    # Do not clobber the last good payload with an empty one.
+                    print(f"[WARN] Could not list upcoming events at {events_url}")
+                    return 1
+
+                events = parse_events(html, include_future=True)
+                today = date.today()
+                future = [e for e in events if e.get("date") and e["date"] >= today.isoformat()]
+                if not future:
+                    print(f"No upcoming events found at {events_url}")
+                    _save_payload(upcoming_path, _empty_payload())
+                    return 0
+                event = min(future, key=lambda e: e["date"])
+                print(f"Next event: {event['name']} ({event['date']})")
+
                 page_html = await scrape_ufc.fetch_page(context, event["url"], event["name"])
                 if not page_html or len(page_html) < 1000:
                     print(f"[WARN] Failed to fetch event page for {event['name']}")
@@ -151,7 +172,7 @@ async def run(upcoming_path, cache_path, events_url=UPCOMING_EVENTS_URL) -> int:
                 await context.close()
                 await browser.close()
     except Exception as e:
-        print(f"[WARN] Could not scrape event {event['name']}: {e}")
+        print(f"[WARN] Could not scrape upcoming event: {e}")
         return 1
 
     # Drop placeholder entries left by failed fighter fetches so they are not
