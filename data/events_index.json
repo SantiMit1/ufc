@@ -3,7 +3,7 @@
     "name": "UFC 1: The Beginning",
     "date": "1993-11-12",
     "url": "http://ufcstats.com/event-details/6420efac0578988b",
-    "scrapped": false
+    "scrapped": true
   },
   {
     "name": "UFC 2: No Way Out",
@@ -4791,6 +4791,12 @@
     "name": "UFC Fight Night: Prochazka vs. Stirling",
     "date": "2026-11-21",
     "url": "http://ufcstats.com/event-details/cbf69fa846c7e3ee",
+    "scrapped": true
+  },
+  {
+    "name": "UFC Fight Night: Adesanya vs. Kopylov",
+    "date": "2026-12-05",
+    "url": "http://ufcstats.com/event-details/a1bf037613180253",
     "scrapped": true
   }
 ]

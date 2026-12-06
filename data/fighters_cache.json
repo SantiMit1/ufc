@@ -22309,5 +22309,29 @@
     "stance": "Orthodox",
     "dob": "1995-05-27",
     "debut_date": "2026-12-05"
+  },
+  "Gerard Gordeau": {
+    "height_cm": 196,
+    "weight_lbs": 216,
+    "reach_cm": null,
+    "stance": "Orthodox",
+    "dob": "1959-03-30",
+    "debut_date": "1993-11-12"
+  },
+  "Art Jimmerson": {
+    "height_cm": 185,
+    "weight_lbs": 196,
+    "reach_cm": null,
+    "stance": "Orthodox",
+    "dob": "1963-08-04",
+    "debut_date": "1993-11-12"
+  },
+  "Teila Tuli": {
+    "height_cm": 183,
+    "weight_lbs": 430,
+    "reach_cm": null,
+    "stance": "Orthodox",
+    "dob": "1969-06-14",
+    "debut_date": "1993-11-12"
   }
 }
