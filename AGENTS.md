@@ -15,7 +15,7 @@ ufc predict event --event "UFC 328: ..." [--exact] [--json]  # 6. table default
 ufc backtest --start 2015-01-01 [--end ...] [--json]          # 7. backtest
 ufc predict url <ufcstats URL> [--json]                       # 8. scrape + predict
 ufc history [fighter] [--json]     # 9. Elo history (interactive if no arg)
-ufc pipeline [--skip-train] [--seed 42]  # 1-3
+ufc pipeline [--skip-train] [--skip-upcoming] [--seed 42]  # 1-4 (4 = próximo evento)
 ufc info [--json]                  # data/model status
 ```
 

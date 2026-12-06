@@ -58,25 +58,28 @@ def handle_pipeline(args):
         return rc
 
     # Step 4: upcoming event (not critical — never aborts the pipeline)
-    print("\n[4/4] data scrape-upcoming")
-    class _UpcomingArgs:
-        pass
-    uargs = _UpcomingArgs()
-    uargs.data_dir = getattr(args, "data_dir", None)
-    uargs.model = getattr(args, "model", None)
-    uargs.features = getattr(args, "features", None)
-    uargs.verbose = getattr(args, "verbose", False)
-    uargs.quiet = getattr(args, "quiet", False)
-    try:
-        rc = handle_scrape_upcoming(uargs)
-    except Exception as e:
-        rc = 1
-        print(f"[WARN] scrape-upcoming raised: {e}", file=__import__("sys").stderr)
-    if rc != 0:
-        print(
-            f"[WARN] scrape-upcoming failed with code {rc} (continuing: the file is not critical)",
-            file=__import__("sys").stderr,
-        )
+    if getattr(args, "skip_upcoming", False):
+        print("\n[4/4] data scrape-upcoming (skipped)")
+    else:
+        print("\n[4/4] data scrape-upcoming")
+        class _UpcomingArgs:
+            pass
+        uargs = _UpcomingArgs()
+        uargs.data_dir = getattr(args, "data_dir", None)
+        uargs.model = getattr(args, "model", None)
+        uargs.features = getattr(args, "features", None)
+        uargs.verbose = getattr(args, "verbose", False)
+        uargs.quiet = getattr(args, "quiet", False)
+        try:
+            rc = handle_scrape_upcoming(uargs)
+        except Exception as e:
+            rc = 1
+            print(f"[WARN] scrape-upcoming raised: {e}", file=__import__("sys").stderr)
+        if rc != 0:
+            print(
+                f"[WARN] scrape-upcoming failed with code {rc} (continuing: the file is not critical)",
+                file=__import__("sys").stderr,
+            )
 
     if not getattr(args, "skip_train", False):
         print("\n[train]")

@@ -38,7 +38,7 @@ ufc --help
 | `ufc predict url <ufcstats URL>` | Scrapea un evento y lo predice |
 | `ufc backtest --start YYYY-MM-DD` | Evalúa el modelo sin *lookahead* |
 | `ufc history [fighter]` | Historial Elo de un peleador |
-| `ufc pipeline [--skip-train]` | build-index → scrape → features |
+| `ufc pipeline [--skip-train] [--skip-upcoming]` | build-index → scrape → features → próximo evento |
 | `ufc info [--json]` | Estado de datos y modelo |
 | `ufc web [--host] [--port]` | UI web + API JSON |
 

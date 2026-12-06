@@ -122,6 +122,7 @@ def build_parser():
     # --- pipeline ---
     p_pipe = sub.add_parser("pipeline", help="run data pipeline: build-index -> scrape -> features")
     p_pipe.add_argument("--skip-train", action="store_true", help="do not run train after pipeline")
+    p_pipe.add_argument("--skip-upcoming", action="store_true", help="do not scrape the next scheduled event (run `ufc data scrape-upcoming` separately)")
     p_pipe.add_argument("--seed", type=int, default=42, help="seed for features step")
     p_pipe.set_defaults(func=_handle_pipeline)
 
