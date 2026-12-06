@@ -1,9 +1,11 @@
 """Scrape the next scheduled UFC event (fights without results).
 
-Fight pages carry no stats for scheduled bouts, so only the event page and the
-fighters' profile pages are fetched. Output is a standalone
-``data/upcoming_event.json`` consumed by the CLI/workflow; ``fights.json`` and
-``events_index.json`` are never modified.
+The next event is read from the completed-events listing: ufcstats appends the
+upcoming card as the newest row there, which is more reliable than the
+``/upcoming`` page (which frequently times out). Fight pages carry no stats for
+scheduled bouts, so only the event page and the fighters' profile pages are
+fetched. Output is a standalone ``data/upcoming_event.json`` consumed by the
+CLI/workflow; ``fights.json`` and ``events_index.json`` are never modified.
 """
 import argparse
 import asyncio
@@ -16,10 +18,10 @@ from playwright.async_api import async_playwright
 
 try:
     from scraping import scrape_ufc
-    from scraping.build_events_index import UPCOMING_EVENTS_URL, parse_events
+    from scraping.build_events_index import EVENTS_URL, parse_events
 except ImportError:  # running as a script: python src/scraping/scrape_upcoming.py
     import scrape_ufc
-    from build_events_index import UPCOMING_EVENTS_URL, parse_events
+    from build_events_index import EVENTS_URL, parse_events
 
 try:
     from config import BASE_DIR, FIGHTERS_CACHE_PATH
@@ -38,15 +40,6 @@ USER_AGENT = (
 
 def _now_iso() -> str:
     return datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
-
-
-def _empty_payload() -> dict:
-    return {
-        "event_name": "",
-        "event_date": "",
-        "fights": [],
-        "scraped_at": _now_iso(),
-    }
 
 
 def _save_payload(path: Path, payload: dict) -> None:
@@ -88,7 +81,7 @@ def _load_cache(cache_path: Path) -> dict:
 
 
 async def _fetch_listing(context, events_url, attempts=3):
-    """Fetch the upcoming-events listing, retrying past the anti-bot challenge.
+    """Fetch the events listing, retrying past the anti-bot challenge.
 
     ufcstats may serve a JS challenge ("Checking your browser…") that yields a
     tiny page with no table rows. Reuses ``scrape_ufc.fetch_page`` (the same
@@ -96,10 +89,10 @@ async def _fetch_listing(context, events_url, attempts=3):
     """
     for attempt in range(1, attempts + 1):
         try:
-            html = await scrape_ufc.fetch_page(context, events_url, "upcoming-list")
+            html = await scrape_ufc.fetch_page(context, events_url, "events-list")
         except Exception as e:
             html = None
-            print(f"[WARN] upcoming-list attempt {attempt}/{attempts}: {e}")
+            print(f"[WARN] events-list attempt {attempt}/{attempts}: {e}")
         if html and len(html) > 1000:
             try:
                 events = parse_events(html, include_future=True)
@@ -108,12 +101,12 @@ async def _fetch_listing(context, events_url, attempts=3):
             if events:
                 return html
         if attempt < attempts:
-            print(f"[WARN] upcoming-list attempt {attempt}/{attempts} empty; retrying")
+            print(f"[WARN] events-list attempt {attempt}/{attempts} empty; retrying")
             await asyncio.sleep(2 * attempt)
     return None
 
 
-async def run(upcoming_path, cache_path, events_url=UPCOMING_EVENTS_URL) -> int:
+async def run(upcoming_path, cache_path, events_url=EVENTS_URL) -> int:
     upcoming_path = Path(upcoming_path)
     cache_path = Path(cache_path)
 
@@ -127,29 +120,46 @@ async def run(upcoming_path, cache_path, events_url=UPCOMING_EVENTS_URL) -> int:
                 html = await _fetch_listing(context, events_url)
                 if not html:
                     # Do not clobber the last good payload with an empty one.
-                    print(f"[WARN] Could not list upcoming events at {events_url}")
+                    print(f"[WARN] Could not list events at {events_url}")
                     return 1
 
                 events = parse_events(html, include_future=True)
-                today = date.today()
-                future = [e for e in events if e.get("date") and e["date"] >= today.isoformat()]
-                if not future:
-                    print(f"No upcoming events found at {events_url}")
-                    _save_payload(upcoming_path, _empty_payload())
-                    return 0
-                event = min(future, key=lambda e: e["date"])
+                today = date.today().isoformat()
+                candidates = sorted(
+                    (e for e in events if e.get("date") and e["date"] >= today),
+                    key=lambda e: e["date"],
+                )[:3]
+
+                event = None
+                event_fights = []
+                for candidate in candidates:
+                    page_html = await scrape_ufc.fetch_page(
+                        context, candidate["url"], candidate["name"]
+                    )
+                    if not page_html or len(page_html) < 1000:
+                        print(f"[WARN] Failed to fetch event page for {candidate['name']}")
+                        continue
+
+                    fights = scrape_ufc.parse_event_page(
+                        page_html, candidate["name"], candidate["date"]
+                    )
+                    if not fights:
+                        print(f"[WARN] No fights found for {candidate['name']}")
+                        continue
+
+                    if any(f.get("winner") is not None for f in fights):
+                        print(f"Skipping event with results: {candidate['name']} ({candidate['date']})")
+                        continue
+
+                    event = candidate
+                    event_fights = fights
+                    break
+
+                if event is None:
+                    print("[WARN] No scheduled event found in the completed listing; keeping the previous file")
+                    return 1
+
                 print(f"Next event: {event['name']} ({event['date']})")
-
-                page_html = await scrape_ufc.fetch_page(context, event["url"], event["name"])
-                if not page_html or len(page_html) < 1000:
-                    print(f"[WARN] Failed to fetch event page for {event['name']}")
-                    return 1
-
-                event_fights = scrape_ufc.parse_event_page(page_html, event["name"], event["date"])
-                if not event_fights:
-                    print(f"[WARN] No fights found for {event['name']}")
-                    return 1
-
                 print(f"Found {len(event_fights)} scheduled fights")
 
                 clean_fights = []
