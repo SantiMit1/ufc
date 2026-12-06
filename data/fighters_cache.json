@@ -22333,5 +22333,29 @@
     "stance": "Orthodox",
     "dob": "1969-06-14",
     "debut_date": "1993-11-12"
+  },
+  "Chris Ewert": {
+    "height_cm": 183,
+    "weight_lbs": 185,
+    "reach_cm": 190,
+    "stance": "Orthodox",
+    "dob": "1993-09-06",
+    "debut_date": "2026-12-12"
+  },
+  "Quentin Pasley": {
+    "height_cm": 193,
+    "weight_lbs": 205,
+    "reach_cm": 198,
+    "stance": "Orthodox",
+    "dob": "2001-10-15",
+    "debut_date": "2026-12-12"
+  },
+  "Roque Conceicao": {
+    "height_cm": 165,
+    "weight_lbs": 125,
+    "reach_cm": 173,
+    "stance": "Orthodox",
+    "dob": "1999-10-27",
+    "debut_date": "2026-12-12"
   }
 }
