@@ -927495,5 +927495,1344 @@
     "fighter_1_reach_cm": 193,
     "fighter_2_height_cm": 183,
     "fighter_2_reach_cm": 190
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Lightweight",
+    "fighter_1": "Diego Lopes",
+    "fighter_2": "Charles Oliveira",
+    "winner": "Diego Lopes",
+    "method": "KO/TKOPunch",
+    "round": 1,
+    "time": "0:58",
+    "referee": "Jason Herzog",
+    "fight_url": "/fight-details/fc11508eb5ae83b0",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 7,
+        "attempted": 10
+      },
+      "total_strikes": {
+        "landed": 7,
+        "attempted": 10
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 1,
+      "head": {
+        "landed": 5,
+        "attempted": 8
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "distance": {
+        "landed": 5,
+        "attempted": 8
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 2
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 7,
+        "attempted": 13
+      },
+      "total_strikes": {
+        "landed": 7,
+        "attempted": 13
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 2,
+        "attempted": 5
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 3
+      },
+      "leg": {
+        "landed": 2,
+        "attempted": 5
+      },
+      "distance": {
+        "landed": 7,
+        "attempted": 13
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 31,
+    "fighter_2_age": 37,
+    "fighter_1_height_cm": 180,
+    "fighter_1_reach_cm": 183,
+    "fighter_2_height_cm": 178,
+    "fighter_2_reach_cm": 188
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Heavyweight",
+    "fighter_1": "Alex Pereira",
+    "fighter_2": "Sergei Pavlovich",
+    "winner": "Alex Pereira",
+    "method": "KO/TKOPunches",
+    "round": 2,
+    "time": "2:28",
+    "referee": "Marc Goddard",
+    "fight_url": "/fight-details/5a4802117b3f5fc3",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 28,
+        "attempted": 69
+      },
+      "total_strikes": {
+        "landed": 31,
+        "attempted": 72
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 1,
+      "head": {
+        "landed": 13,
+        "attempted": 48
+      },
+      "body": {
+        "landed": 3,
+        "attempted": 6
+      },
+      "leg": {
+        "landed": 12,
+        "attempted": 15
+      },
+      "distance": {
+        "landed": 28,
+        "attempted": 69
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 25,
+        "attempted": 66
+      },
+      "total_strikes": {
+        "landed": 31,
+        "attempted": 73
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 2
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 63,
+      "head": {
+        "landed": 21,
+        "attempted": 58
+      },
+      "body": {
+        "landed": 1,
+        "attempted": 4
+      },
+      "leg": {
+        "landed": 3,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 24,
+        "attempted": 65
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 39,
+    "fighter_2_age": 34,
+    "fighter_1_height_cm": 193,
+    "fighter_1_reach_cm": 201,
+    "fighter_2_height_cm": 190,
+    "fighter_2_reach_cm": 213
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Flyweight",
+    "fighter_1": "Brandon Moreno",
+    "fighter_2": "Charles Johnson",
+    "winner": "Brandon Moreno",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Herb Dean",
+    "fight_url": "/fight-details/01751a4065e30e97",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 99,
+        "attempted": 212
+      },
+      "total_strikes": {
+        "landed": 105,
+        "attempted": 218
+      },
+      "takedowns": {
+        "landed": 3,
+        "attempted": 5
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 130,
+      "head": {
+        "landed": 67,
+        "attempted": 175
+      },
+      "body": {
+        "landed": 24,
+        "attempted": 29
+      },
+      "leg": {
+        "landed": 8,
+        "attempted": 8
+      },
+      "distance": {
+        "landed": 87,
+        "attempted": 193
+      },
+      "clinch": {
+        "landed": 11,
+        "attempted": 15
+      },
+      "ground": {
+        "landed": 1,
+        "attempted": 4
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 56,
+        "attempted": 112
+      },
+      "total_strikes": {
+        "landed": 81,
+        "attempted": 139
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 33,
+      "head": {
+        "landed": 35,
+        "attempted": 81
+      },
+      "body": {
+        "landed": 10,
+        "attempted": 15
+      },
+      "leg": {
+        "landed": 11,
+        "attempted": 16
+      },
+      "distance": {
+        "landed": 41,
+        "attempted": 96
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "ground": {
+        "landed": 11,
+        "attempted": 12
+      }
+    },
+    "fighter_1_age": 33,
+    "fighter_2_age": 35,
+    "fighter_1_height_cm": 170,
+    "fighter_1_reach_cm": 178,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 178
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Catch Weight",
+    "fighter_1": "Jared Gordon",
+    "fighter_2": "King Green",
+    "winner": "Jared Gordon",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Kerry Hatley",
+    "fight_url": "/fight-details/25bb8c9f2ed3db5a",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 40,
+        "attempted": 91
+      },
+      "total_strikes": {
+        "landed": 101,
+        "attempted": 167
+      },
+      "takedowns": {
+        "landed": 3,
+        "attempted": 5
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 341,
+      "head": {
+        "landed": 24,
+        "attempted": 59
+      },
+      "body": {
+        "landed": 9,
+        "attempted": 19
+      },
+      "leg": {
+        "landed": 7,
+        "attempted": 13
+      },
+      "distance": {
+        "landed": 37,
+        "attempted": 85
+      },
+      "clinch": {
+        "landed": 3,
+        "attempted": 6
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 47,
+        "attempted": 97
+      },
+      "total_strikes": {
+        "landed": 62,
+        "attempted": 117
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 3
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 123,
+      "head": {
+        "landed": 24,
+        "attempted": 65
+      },
+      "body": {
+        "landed": 19,
+        "attempted": 25
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 7
+      },
+      "distance": {
+        "landed": 33,
+        "attempted": 80
+      },
+      "clinch": {
+        "landed": 14,
+        "attempted": 17
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 38,
+    "fighter_2_age": 40,
+    "fighter_1_height_cm": 175,
+    "fighter_1_reach_cm": 173,
+    "fighter_2_height_cm": 178,
+    "fighter_2_reach_cm": 180
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Light Heavyweight",
+    "fighter_1": "Damian Pinas",
+    "fighter_2": "Chris Ewert",
+    "winner": "Damian Pinas",
+    "method": "KO/TKOPunch",
+    "round": 1,
+    "time": "2:31",
+    "referee": "Chris Tognoni",
+    "fight_url": "/fight-details/117c4334392795ef",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 27,
+        "attempted": 40
+      },
+      "total_strikes": {
+        "landed": 27,
+        "attempted": 40
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 2,
+      "head": {
+        "landed": 14,
+        "attempted": 26
+      },
+      "body": {
+        "landed": 6,
+        "attempted": 6
+      },
+      "leg": {
+        "landed": 7,
+        "attempted": 8
+      },
+      "distance": {
+        "landed": 23,
+        "attempted": 32
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 7
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 1
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 19,
+        "attempted": 45
+      },
+      "total_strikes": {
+        "landed": 19,
+        "attempted": 45
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 10,
+        "attempted": 34
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 9,
+        "attempted": 11
+      },
+      "distance": {
+        "landed": 17,
+        "attempted": 43
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 24,
+    "fighter_2_age": 33,
+    "fighter_1_height_cm": 185,
+    "fighter_1_reach_cm": 201,
+    "fighter_2_height_cm": 183,
+    "fighter_2_reach_cm": 190
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Bantamweight",
+    "fighter_1": "Ethyn Ewing",
+    "fighter_2": "Kyler Phillips",
+    "winner": "Ethyn Ewing",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Jason Herzog",
+    "fight_url": "/fight-details/5943397217cca7ae",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 129,
+        "attempted": 254
+      },
+      "total_strikes": {
+        "landed": 134,
+        "attempted": 259
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 7,
+      "head": {
+        "landed": 94,
+        "attempted": 202
+      },
+      "body": {
+        "landed": 29,
+        "attempted": 46
+      },
+      "leg": {
+        "landed": 6,
+        "attempted": 6
+      },
+      "distance": {
+        "landed": 114,
+        "attempted": 238
+      },
+      "clinch": {
+        "landed": 15,
+        "attempted": 16
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 82,
+        "attempted": 252
+      },
+      "total_strikes": {
+        "landed": 82,
+        "attempted": 252
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 7
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 10,
+      "head": {
+        "landed": 53,
+        "attempted": 197
+      },
+      "body": {
+        "landed": 28,
+        "attempted": 52
+      },
+      "leg": {
+        "landed": 1,
+        "attempted": 3
+      },
+      "distance": {
+        "landed": 78,
+        "attempted": 248
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 30,
+    "fighter_2_age": 31,
+    "fighter_1_height_cm": 168,
+    "fighter_1_reach_cm": 175,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 183
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Lightweight",
+    "fighter_1": "Chase Hooper",
+    "fighter_2": "Chris Padilla",
+    "winner": "No Contest",
+    "method": "CNC",
+    "round": 2,
+    "time": "1:28",
+    "referee": "Marc Goddard",
+    "fight_url": "/fight-details/63022bcd62a4239d",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 23,
+        "attempted": 42
+      },
+      "total_strikes": {
+        "landed": 33,
+        "attempted": 55
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 4
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 68,
+      "head": {
+        "landed": 13,
+        "attempted": 28
+      },
+      "body": {
+        "landed": 8,
+        "attempted": 12
+      },
+      "leg": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "distance": {
+        "landed": 19,
+        "attempted": 34
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 4,
+        "attempted": 8
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 15,
+        "attempted": 30
+      },
+      "total_strikes": {
+        "landed": 20,
+        "attempted": 36
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 30,
+      "head": {
+        "landed": 5,
+        "attempted": 14
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 2
+      },
+      "leg": {
+        "landed": 10,
+        "attempted": 14
+      },
+      "distance": {
+        "landed": 15,
+        "attempted": 30
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 27,
+    "fighter_2_age": 31,
+    "fighter_1_height_cm": 185,
+    "fighter_1_reach_cm": 188,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 188
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Bantamweight",
+    "fighter_1": "Cody Haddon",
+    "fighter_2": "Chris Gutierrez",
+    "winner": "Cody Haddon",
+    "method": "SUBRear Naked Choke",
+    "round": 2,
+    "time": "1:36",
+    "referee": "Herb Dean",
+    "fight_url": "/fight-details/1672a6875687af02",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 12,
+        "attempted": 24
+      },
+      "total_strikes": {
+        "landed": 60,
+        "attempted": 78
+      },
+      "takedowns": {
+        "landed": 4,
+        "attempted": 5
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 270,
+      "head": {
+        "landed": 8,
+        "attempted": 19
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 5
+      },
+      "distance": {
+        "landed": 6,
+        "attempted": 17
+      },
+      "clinch": {
+        "landed": 1,
+        "attempted": 2
+      },
+      "ground": {
+        "landed": 5,
+        "attempted": 5
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 10,
+        "attempted": 27
+      },
+      "total_strikes": {
+        "landed": 13,
+        "attempted": 30
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 2,
+        "attempted": 14
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 2
+      },
+      "leg": {
+        "landed": 8,
+        "attempted": 11
+      },
+      "distance": {
+        "landed": 10,
+        "attempted": 27
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 28,
+    "fighter_2_age": 35,
+    "fighter_1_height_cm": 170,
+    "fighter_1_reach_cm": 175,
+    "fighter_2_height_cm": 175,
+    "fighter_2_reach_cm": 170
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Catch Weight",
+    "fighter_1": "Junior Tafa",
+    "fighter_2": "Quentin Pasley",
+    "winner": "Junior Tafa",
+    "method": "KO/TKOPunch",
+    "round": 1,
+    "time": "3:54",
+    "referee": "Kerry Hatley",
+    "fight_url": "/fight-details/2b9718094cda9645",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 13,
+        "attempted": 28
+      },
+      "total_strikes": {
+        "landed": 14,
+        "attempted": 29
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 3,
+      "head": {
+        "landed": 9,
+        "attempted": 23
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 4
+      },
+      "distance": {
+        "landed": 11,
+        "attempted": 25
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 2,
+        "attempted": 3
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 21,
+        "attempted": 36
+      },
+      "total_strikes": {
+        "landed": 22,
+        "attempted": 37
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 3
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 42,
+      "head": {
+        "landed": 5,
+        "attempted": 16
+      },
+      "body": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "leg": {
+        "landed": 14,
+        "attempted": 18
+      },
+      "distance": {
+        "landed": 20,
+        "attempted": 35
+      },
+      "clinch": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "ground": {
+        "landed": 1,
+        "attempted": 1
+      }
+    },
+    "fighter_1_age": 30,
+    "fighter_2_age": 25,
+    "fighter_1_height_cm": 190,
+    "fighter_1_reach_cm": 190,
+    "fighter_2_height_cm": 193,
+    "fighter_2_reach_cm": 198
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Women's Bantamweight",
+    "fighter_1": "Michelle Montague",
+    "fighter_2": "Jacqueline Cavalcanti",
+    "winner": "Michelle Montague",
+    "method": "SUBKimura",
+    "round": 2,
+    "time": "2:20",
+    "referee": "Chris Tognoni",
+    "fight_url": "/fight-details/0bd7e99a90215a2e",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 16,
+        "attempted": 68
+      },
+      "total_strikes": {
+        "landed": 16,
+        "attempted": 68
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "sub_attempts": 1,
+      "reversals": 0,
+      "control_time_seconds": 42,
+      "head": {
+        "landed": 16,
+        "attempted": 68
+      },
+      "body": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 12,
+        "attempted": 61
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 7
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 37,
+        "attempted": 113
+      },
+      "total_strikes": {
+        "landed": 37,
+        "attempted": 113
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 0,
+      "head": {
+        "landed": 22,
+        "attempted": 92
+      },
+      "body": {
+        "landed": 5,
+        "attempted": 10
+      },
+      "leg": {
+        "landed": 10,
+        "attempted": 11
+      },
+      "distance": {
+        "landed": 35,
+        "attempted": 111
+      },
+      "clinch": {
+        "landed": 2,
+        "attempted": 2
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 33,
+    "fighter_2_age": 29,
+    "fighter_1_height_cm": 175,
+    "fighter_1_reach_cm": 173,
+    "fighter_2_height_cm": 173,
+    "fighter_2_reach_cm": 178
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Featherweight",
+    "fighter_1": "John Yannis",
+    "fighter_2": "Malcolm Wellmaker",
+    "winner": "John Yannis",
+    "method": "S-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Herb Dean",
+    "fight_url": "/fight-details/85c24307662b6ee2",
+    "stats_fighter_1": {
+      "knockdowns": 2,
+      "sig_strikes": {
+        "landed": 103,
+        "attempted": 188
+      },
+      "total_strikes": {
+        "landed": 109,
+        "attempted": 195
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 24,
+      "head": {
+        "landed": 65,
+        "attempted": 139
+      },
+      "body": {
+        "landed": 16,
+        "attempted": 24
+      },
+      "leg": {
+        "landed": 22,
+        "attempted": 25
+      },
+      "distance": {
+        "landed": 97,
+        "attempted": 181
+      },
+      "clinch": {
+        "landed": 5,
+        "attempted": 6
+      },
+      "ground": {
+        "landed": 1,
+        "attempted": 1
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 83,
+        "attempted": 167
+      },
+      "total_strikes": {
+        "landed": 83,
+        "attempted": 167
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 1
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 15,
+      "head": {
+        "landed": 36,
+        "attempted": 108
+      },
+      "body": {
+        "landed": 37,
+        "attempted": 48
+      },
+      "leg": {
+        "landed": 10,
+        "attempted": 11
+      },
+      "distance": {
+        "landed": 79,
+        "attempted": 161
+      },
+      "clinch": {
+        "landed": 4,
+        "attempted": 6
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 32,
+    "fighter_2_age": 32,
+    "fighter_1_height_cm": 170,
+    "fighter_1_reach_cm": 178,
+    "fighter_2_height_cm": 178,
+    "fighter_2_reach_cm": 180
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Women's Strawweight",
+    "fighter_1": "Angela Hill",
+    "fighter_2": "Shanelle Dyer",
+    "winner": "Angela Hill",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Kerry Hatley",
+    "fight_url": "/fight-details/fe91bf61d1bfa9b1",
+    "stats_fighter_1": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 97,
+        "attempted": 189
+      },
+      "total_strikes": {
+        "landed": 116,
+        "attempted": 211
+      },
+      "takedowns": {
+        "landed": 1,
+        "attempted": 2
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 169,
+      "head": {
+        "landed": 78,
+        "attempted": 157
+      },
+      "body": {
+        "landed": 19,
+        "attempted": 32
+      },
+      "leg": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "distance": {
+        "landed": 55,
+        "attempted": 137
+      },
+      "clinch": {
+        "landed": 42,
+        "attempted": 50
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 2
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 121,
+        "attempted": 261
+      },
+      "total_strikes": {
+        "landed": 176,
+        "attempted": 316
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 3
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 57,
+      "head": {
+        "landed": 73,
+        "attempted": 200
+      },
+      "body": {
+        "landed": 33,
+        "attempted": 45
+      },
+      "leg": {
+        "landed": 15,
+        "attempted": 16
+      },
+      "distance": {
+        "landed": 102,
+        "attempted": 238
+      },
+      "clinch": {
+        "landed": 19,
+        "attempted": 23
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 41,
+    "fighter_2_age": 25,
+    "fighter_1_height_cm": 160,
+    "fighter_1_reach_cm": 163,
+    "fighter_2_height_cm": 168,
+    "fighter_2_reach_cm": 165
+  },
+  {
+    "event_name": "UFC 335: Oliveira vs. Lopes",
+    "event_date": "2026-12-12",
+    "category": "Flyweight",
+    "fighter_1": "Roque Conceicao",
+    "fighter_2": "Nilson Rojas",
+    "winner": "Roque Conceicao",
+    "method": "U-DEC",
+    "round": 3,
+    "time": "5:00",
+    "referee": "Chris Tognoni",
+    "fight_url": "/fight-details/ec9714f18c5015fc",
+    "stats_fighter_1": {
+      "knockdowns": 1,
+      "sig_strikes": {
+        "landed": 84,
+        "attempted": 177
+      },
+      "total_strikes": {
+        "landed": 175,
+        "attempted": 304
+      },
+      "takedowns": {
+        "landed": 2,
+        "attempted": 4
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 454,
+      "head": {
+        "landed": 70,
+        "attempted": 155
+      },
+      "body": {
+        "landed": 10,
+        "attempted": 16
+      },
+      "leg": {
+        "landed": 4,
+        "attempted": 6
+      },
+      "distance": {
+        "landed": 43,
+        "attempted": 116
+      },
+      "clinch": {
+        "landed": 7,
+        "attempted": 8
+      },
+      "ground": {
+        "landed": 34,
+        "attempted": 53
+      }
+    },
+    "stats_fighter_2": {
+      "knockdowns": 0,
+      "sig_strikes": {
+        "landed": 53,
+        "attempted": 104
+      },
+      "total_strikes": {
+        "landed": 77,
+        "attempted": 129
+      },
+      "takedowns": {
+        "landed": 0,
+        "attempted": 0
+      },
+      "sub_attempts": 0,
+      "reversals": 0,
+      "control_time_seconds": 22,
+      "head": {
+        "landed": 20,
+        "attempted": 66
+      },
+      "body": {
+        "landed": 20,
+        "attempted": 24
+      },
+      "leg": {
+        "landed": 13,
+        "attempted": 14
+      },
+      "distance": {
+        "landed": 48,
+        "attempted": 98
+      },
+      "clinch": {
+        "landed": 5,
+        "attempted": 6
+      },
+      "ground": {
+        "landed": 0,
+        "attempted": 0
+      }
+    },
+    "fighter_1_age": 27,
+    "fighter_2_age": 27,
+    "fighter_1_height_cm": 165,
+    "fighter_1_reach_cm": 173,
+    "fighter_2_height_cm": 168,
+    "fighter_2_reach_cm": 160
   }
 ]

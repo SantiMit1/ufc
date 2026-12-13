@@ -22357,5 +22357,13 @@
     "stance": "Orthodox",
     "dob": "1999-10-27",
     "debut_date": "2026-12-12"
+  },
+  "Piero Guaylupo": {
+    "height_cm": 173,
+    "weight_lbs": 155,
+    "reach_cm": 173,
+    "stance": "Switch",
+    "dob": "2004-10-29",
+    "debut_date": "2027-01-16"
   }
 }

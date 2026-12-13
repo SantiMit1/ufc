@@ -4798,5 +4798,11 @@
     "date": "2026-12-05",
     "url": "http://ufcstats.com/event-details/a1bf037613180253",
     "scrapped": true
+  },
+  {
+    "name": "UFC 335: Oliveira vs. Lopes",
+    "date": "2026-12-12",
+    "url": "http://ufcstats.com/event-details/fa2fca260beeb9c0",
+    "scrapped": true
   }
 ]
