@@ -41,6 +41,39 @@ from web.errors import (
 
 FRONTEND_DIST = Path(BASE_DIR) / "frontend" / "dist"
 
+_SPA_CACHE_CONTROL = "public, max-age=0, s-maxage=600, stale-while-revalidate=3600"
+_API_CACHE_CONTROL = {
+    "/api/weight-classes": "public, max-age=0, s-maxage=86400, stale-while-revalidate=86400",
+    "/api/events": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+    "/api/events/history": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+    "/api/events/history/detail": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+    "/api/events/next": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+    "/api/predict/event": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+    "/api/rankings": "public, max-age=0, s-maxage=600, stale-while-revalidate=3600",
+    "/api/model": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+    "/api/model/feature-importance": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+    "/api/fighter": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    "/api/fighters": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+}
+
+
+def _cache_control_for(path: str, content_type: str, method: str) -> str | None:
+    """Return the Cache-Control policy for a successful response (or None)."""
+    if path == "/api/health":
+        return "no-store"
+    if path.startswith("/api/") or path == "/api":
+        if method not in ("GET", "HEAD"):
+            return "no-store"
+        return _API_CACHE_CONTROL.get(path)
+    if method not in ("GET", "HEAD"):
+        return None
+    if path.startswith("/assets/"):
+        return "public, max-age=31536000, immutable"
+    mime = content_type.split(";")[0].strip().lower()
+    if mime == "text/html":
+        return _SPA_CACHE_CONTROL
+    return "public, max-age=3600"
+
 
 class FightRequest(BaseModel):
     fighter_a: str = Field(min_length=1)
@@ -100,6 +133,26 @@ def create_app(service=None) -> FastAPI:
     app.state.service = service
     app.state.started_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     app.state.service_lock = threading.Lock()
+
+    @app.middleware("http")
+    async def cache_headers_middleware(request: Request, call_next):
+        response = await call_next(request)
+        if "cache-control" not in response.headers:
+            path = request.url.path
+            if response.status_code == 200:
+                if request.headers.get("authorization"):
+                    policy = None
+                else:
+                    policy = _cache_control_for(
+                        path, response.headers.get("content-type", ""), request.method
+                    )
+            elif path.startswith("/api/") or path == "/api":
+                policy = "no-store"
+            else:
+                policy = None
+            if policy:
+                response.headers["Cache-Control"] = policy
+        return response
 
     @app.exception_handler(NotFoundError)
     async def not_found_handler(request: Request, exc: NotFoundError):
