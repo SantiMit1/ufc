@@ -45,8 +45,40 @@ jobs:
         run: |
           python -c "import json, os; idx=json.load(open('data/events_index.json')); s=[e for e in idx if e.get('scrapped')]; name=s[-1]['name'] if s else 'no new events'; open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8').write(f'name={name}\n'); print(name)"
 
-      - name: Push updated data
+      - name: Check event in last week
+        id: week_event
         if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import date, timedelta
+
+          try:
+              with open('data/events_index.json', encoding='utf-8') as f:
+                  events = json.load(f)
+          except Exception:
+              events = []
+
+          today = date.today()
+          start = today - timedelta(days=7)
+          found = []
+          for e in events:
+              try:
+                  d = date.fromisoformat(e.get('date'))
+              except (TypeError, ValueError):
+                  continue
+              if start <= d <= today:
+                  found.append(e.get('name', ''))
+
+          for name in found:
+              print(name)
+          has_event = 'true' if found else 'false'
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f'has_event={has_event}\n')
+          PY
+
+      - name: Push updated data
+        if: always() && steps.week_event.outputs.has_event == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
