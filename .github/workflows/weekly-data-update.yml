@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update-data:
@@ -34,16 +35,6 @@ jobs:
       - name: Scrape next scheduled event
         if: always()
         run: timeout 30m ufc data scrape-upcoming || true
-
-      - name: Precompute web static data
-        if: always()
-        run: timeout 120m ufc data precompute-web
-
-      - name: Get last scraped event
-        id: last_event
-        if: always()
-        run: |
-          python -c "import json, os; idx=json.load(open('data/events_index.json')); s=[e for e in idx if e.get('scrapped')]; name=s[-1]['name'] if s else 'no new events'; open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8').write(f'name={name}\n'); print(name)"
 
       - name: Check event in last week
         id: week_event
@@ -76,6 +67,29 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
               out.write(f'has_event={has_event}\n')
           PY
+
+      - name: Cancel workflow (no event this week)
+        if: always() && steps.week_event.outputs.has_event != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -o /dev/null -w "%{http_code}\n" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/cancel"
+          sleep 15
+          exit 1
+
+      - name: Precompute web static data
+        if: always() && steps.week_event.outputs.has_event == 'true'
+        run: timeout 120m ufc data precompute-web
+
+      - name: Get last scraped event
+        id: last_event
+        if: always() && steps.week_event.outputs.has_event == 'true'
+        run: |
+          python -c "import json, os; idx=json.load(open('data/events_index.json')); s=[e for e in idx if e.get('scrapped')]; name=s[-1]['name'] if s else 'no new events'; open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8').write(f'name={name}\n'); print(name)"
 
       - name: Push updated data
         if: always() && steps.week_event.outputs.has_event == 'true'
