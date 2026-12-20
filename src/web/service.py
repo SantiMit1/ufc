@@ -42,6 +42,7 @@ from web.errors import (
     ValidationError,
 )
 from web.event_history import compute_event_predictions
+from web.event_index import build_event_index, filter_events
 from web.rankings import (
     build_fighter_meta,
     build_ranking_records,
@@ -208,7 +209,9 @@ class PredictorService:
             self.cache, self.states, self.fighter_meta
         )
         self.names = sorted(set(self.cache) | set(self.states))
-        self._event_index = self._build_event_index()
+        self._event_index = build_event_index(
+            self.fights, self.fights_path.parent / "events_index.json"
+        )
 
         self.load_error = None
         self.loaded = True
@@ -252,54 +255,9 @@ class PredictorService:
         return self.model
 
     def _build_event_index(self) -> list[dict]:
-        events: dict[tuple[str, str], dict] = {}
-        for fight in self.fights:
-            name = fight.get("event_name") or ""
-            date = fight.get("event_date") or ""
-            if not name or not date:
-                continue
-            entry = events.setdefault((name, date), {
-                "event_name": name,
-                "date": date,
-                "n_fights": 0,
-                "n_results": 0,
-                "in_index": False,
-                "scrapped": True,
-            })
-            entry["n_fights"] += 1
-            if fight.get("winner") in (fight.get("fighter_1"), fight.get("fighter_2")):
-                entry["n_results"] += 1
-
-        index_path = self.fights_path.parent / "events_index.json"
-        if index_path.exists():
-            try:
-                with open(index_path, "r", encoding="utf-8") as fh:
-                    index_events = json.load(fh)
-            except Exception:
-                index_events = []
-            for item in index_events:
-                name = item.get("name") or ""
-                date = item.get("date") or ""
-                if not name or not date:
-                    continue
-                entry = events.setdefault((name, date), {
-                    "event_name": name,
-                    "date": date,
-                    "n_fights": 0,
-                    "n_results": 0,
-                    "in_index": True,
-                    "scrapped": bool(item.get("scrapped")),
-                })
-                entry["in_index"] = True
-                entry["scrapped"] = bool(item.get("scrapped"))
-
-        today = datetime.now().strftime("%Y-%m-%d")
-        items = list(events.values())
-        for entry in items:
-            entry["status"] = "upcoming" if entry["date"] >= today else "past"
-            entry["predictable"] = entry["n_fights"] > 0
-        items.sort(key=lambda e: (e["date"], e["event_name"]), reverse=True)
-        return items
+        return build_event_index(
+            self.fights, self.fights_path.parent / "events_index.json"
+        )
 
     # --------------------------------------------------------------- helpers
     def _summary(self, name: str) -> dict:
@@ -578,17 +536,7 @@ class PredictorService:
     # ------------------------------------------------------------------ events
     def list_events(self, query: str = "", limit: int = 100, offset: int = 0,
                     history: bool = False) -> dict:
-        q = (query or "").strip().lower()
-        items = self._event_index
-        if history:
-            items = [e for e in items if e["status"] == "past" and e["n_results"] > 0]
-        else:
-            items = [e for e in items if e["predictable"]]
-        if q:
-            items = [e for e in items if q in e["event_name"].lower()]
-        total = len(items)
-        page = items[offset:offset + limit]
-        return {"total": total, "items": page}
+        return filter_events(self._event_index, query, limit, offset, history=history)
 
     def _find_event(self, name: str, date: str | None = None,
                     exact: bool = False) -> tuple[str, str]:

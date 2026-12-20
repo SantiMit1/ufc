@@ -58,6 +58,10 @@ def build_parser():
     p_up = data_sub.add_parser("scrape-upcoming", help="scrape next scheduled event (fights without results)")
     p_up.set_defaults(func=_handle_data_scrape_upcoming)
 
+    p_pre = data_sub.add_parser("precompute-web", help="precompute lightweight static JSON for the web API")
+    p_pre.add_argument("--out-dir", default=None, help="output directory (default: data/web_static)")
+    p_pre.set_defaults(func=_handle_data_precompute_web)
+
     # --- train ---
     p_train = sub.add_parser("train", help="train stacking ensemble")
     p_train.add_argument("--quick", action="store_true", help="quick run with fewer trials (for testing)")
@@ -151,6 +155,11 @@ def _handle_data_features(args):
 def _handle_data_scrape_upcoming(args):
     from cli.cmd_data import handle_scrape_upcoming
     return handle_scrape_upcoming(args)
+
+
+def _handle_data_precompute_web(args):
+    from cli.cmd_precompute import handle_data_precompute_web
+    return handle_data_precompute_web(args)
 
 
 def _handle_train(args):

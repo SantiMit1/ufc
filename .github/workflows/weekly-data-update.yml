@@ -35,6 +35,10 @@ jobs:
         if: always()
         run: timeout 30m ufc data scrape-upcoming || true
 
+      - name: Precompute web static data
+        if: always()
+        run: timeout 120m ufc data precompute-web
+
       - name: Get last scraped event
         id: last_event
         if: always()
@@ -47,6 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           [ -f data/upcoming_event.json ] && git add data/upcoming_event.json || true
+          [ -d data/web_static ] && git add data/web_static || true
           git add data/events_index.json data/fights.json data/fighters_cache.json data/dataset.csv
           if git diff --staged --quiet; then
             echo "No changes to commit"

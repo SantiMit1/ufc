@@ -117,7 +117,7 @@ Al predecir, el modelo corre la pelea en ambos órdenes (A→B y B→A) y promed
 
 ### Automatización
 
-- `weekly-data-update` (domingo 06:00 UTC) scrapea eventos nuevos, regenera `dataset.csv` y commitea `data/`.
+- `weekly-data-update` (domingo 06:00 UTC) scrapea eventos nuevos, regenera `dataset.csv`, precalcula datos estáticos de la API con `ufc data precompute-web` (`data/web_static/`) y commitea `data/`.
 - El modelo se reentrena a mano cuando hace falta: `ufc train` (es lento) y después se commitean los artefactos de `models/`.
 
 ### Estructura

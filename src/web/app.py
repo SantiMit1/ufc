@@ -41,6 +41,7 @@ except ImportError:  # running with `uvicorn web.app:app` without an editable in
         WEIGHT_CLASSES,
     )
 
+from web import static_data
 from web.errors import (
     ConflictError,
     ModelLoadError,
@@ -55,7 +56,7 @@ _API_CACHE_CONTROL = {
     "/api/weight-classes": "public, max-age=0, s-maxage=86400, stale-while-revalidate=86400",
     "/api/events": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
     "/api/events/history": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
-    "/api/events/history/detail": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
+    "/api/events/history/detail": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
     "/api/events/next": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
     "/api/predict/event": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
     "/api/rankings": "public, max-age=0, s-maxage=600, stale-while-revalidate=3600",
@@ -238,8 +239,10 @@ def create_app(service=None) -> FastAPI:
         limit: int = Query(default=100, ge=1, le=2000),
         offset: int = Query(default=0, ge=0),
     ):
-        svc = ensure_service(request)
-        return svc.list_events(q, limit, offset, history=False)
+        r = static_data.events_list(q, limit, offset, history=False)
+        if r is not None:
+            return r
+        return ensure_service(request).list_events(q, limit, offset, history=False)
 
     @app.get("/api/events/history")
     def event_history(
@@ -248,8 +251,10 @@ def create_app(service=None) -> FastAPI:
         limit: int = Query(default=100, ge=1, le=2000),
         offset: int = Query(default=0, ge=0),
     ):
-        svc = ensure_service(request)
-        return svc.list_events(q, limit, offset, history=True)
+        r = static_data.events_list(q, limit, offset, history=True)
+        if r is not None:
+            return r
+        return ensure_service(request).list_events(q, limit, offset, history=True)
 
     @app.get("/api/events/history/detail")
     def event_history_detail(
@@ -257,8 +262,7 @@ def create_app(service=None) -> FastAPI:
         event: str = Query(min_length=1),
         date: str | None = None,
     ):
-        svc = ensure_service(request)
-        return svc.predict_event(event, date, exact=True)
+        return ensure_service(request).predict_event(event, date, exact=True)
 
     @app.get("/api/predict/event")
     def predict_event(
@@ -272,8 +276,10 @@ def create_app(service=None) -> FastAPI:
 
     @app.get("/api/events/next")
     def next_event(request: Request):
-        svc = ensure_service(request)
-        return svc.next_event()
+        r = static_data.next_event()
+        if r is not None:
+            return r
+        return ensure_service(request).next_event()
 
     @app.get("/api/rankings")
     def rankings(
@@ -282,8 +288,10 @@ def create_app(service=None) -> FastAPI:
         window: str = "2",
         min_fights: int = Query(default=3, ge=1, le=50),
     ):
-        svc = ensure_service(request)
-        return svc.rankings(gender=gender, window=window, min_fights=min_fights)
+        r = static_data.rankings(gender, window, min_fights)
+        if r is not None:
+            return r
+        return ensure_service(request).rankings(gender=gender, window=window, min_fights=min_fights)
 
     @app.get("/api/fighter")
     def fighter(request: Request, name: str = Query(min_length=1)):
