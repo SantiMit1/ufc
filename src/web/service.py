@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 import threading
 import warnings
 from collections import OrderedDict
@@ -34,6 +35,12 @@ from fighter_engine import (
 from fighter_history import build_history
 from names import canonical_fighter, canonical_weight_class, fighter_suggestions
 from stats_utils import compute_priors, load_fighter_cache, load_fights
+from web.errors import (
+    ConflictError,
+    ModelLoadError,
+    NotFoundError,
+    ValidationError,
+)
 from web.event_history import compute_event_predictions
 from web.rankings import (
     build_fighter_meta,
@@ -41,24 +48,6 @@ from web.rankings import (
     rankings_payload,
 )
 from web.upcoming import load_upcoming_event
-
-
-class NotFoundError(Exception):
-    def __init__(self, message: str, suggestions: list[str] | None = None):
-        super().__init__(message)
-        self.message = message
-        self.suggestions = suggestions or []
-
-
-class ValidationError(Exception):
-    pass
-
-
-class ConflictError(Exception):
-    def __init__(self, message: str, matches: list[dict] | None = None):
-        super().__init__(message)
-        self.message = message
-        self.matches = matches or []
 
 
 def _clean(value):
@@ -196,6 +185,8 @@ class PredictorService:
         self.started_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         self._lock = threading.RLock()
+        self._load_lock = threading.Lock()
+        self._model_lock = threading.Lock()
         self._event_cache: OrderedDict = OrderedDict()
         self._upcoming_cache: OrderedDict = OrderedDict()
         self._profile_cache: OrderedDict = OrderedDict()
@@ -208,7 +199,6 @@ class PredictorService:
         started = datetime.now()
         self.fights = load_fights(self.fights_path)
         self.cache = load_fighter_cache(self.cache_path)
-        self.model = joblib.load(self.model_path)
         self.feature_meta = joblib.load(self.features_path)
 
         self.priors = compute_priors(self.fights)
@@ -220,8 +210,8 @@ class PredictorService:
         self.names = sorted(set(self.cache) | set(self.states))
         self._event_index = self._build_event_index()
 
+        self.load_error = None
         self.loaded = True
-        self._warmup()
         elapsed = (datetime.now() - started).total_seconds()
         print(
             f"[web] service ready in {elapsed:.1f}s - "
@@ -229,23 +219,37 @@ class PredictorService:
             f"{len(self._event_index)} events"
         )
 
-    def _warmup(self) -> None:
-        """Run one prediction so the first user request does not pay model warmup."""
-        candidates = [
-            r for r in self.ranking_records
-            if r["total_fights"] >= 3 and r.get("division")
-        ][:5]
-        if len(candidates) < 2:
+    def ensure_loaded(self) -> None:
+        """Load data on first use; record and re-raise load errors."""
+        if self.loaded:
             return
-        a, b = candidates[0], candidates[1]
-        try:
-            self.predict_fight(
-                a["name"], b["name"], a.get("division") or "Lightweight",
-                rounds=3, ignore_age=False, explain=True,
-            )
-            self.warmup_ok = True
-        except Exception as exc:  # pragma: no cover - defensive
-            print(f"[web] warmup failed: {exc}")
+        with self._load_lock:
+            if self.loaded:
+                return
+            try:
+                self.load()
+            except Exception as exc:
+                self.load_error = str(exc)
+                print(f"[web] error al cargar datos/modelo: {exc}", file=sys.stderr)
+                print(
+                    "  Comprueba data/fights.json, data/fighters_cache.json y "
+                    "models/ufc_stacking_ensemble*.pkl; entrena con: ufc train",
+                    file=sys.stderr,
+                )
+                raise
+
+    def _ensure_model(self):
+        if self.model is not None:
+            return self.model
+        with self._model_lock:
+            if self.model is None:
+                try:
+                    self.model = joblib.load(self.model_path)
+                except Exception as exc:
+                    raise ModelLoadError(
+                        f"No se pudo cargar el modelo: {exc}. Entrená con: ufc train"
+                    ) from exc
+        return self.model
 
     def _build_event_index(self) -> list[dict]:
         events: dict[tuple[str, str], dict] = {}
@@ -361,15 +365,16 @@ class PredictorService:
 
     # ------------------------------------------------------------- prediction
     def _ensure_shap(self):
+        model = self._ensure_model()
         with self._lock:
             if self._shap_explainer is not None:
                 return self._shap_explainer
             model_type = self.feature_meta.get("model_type", "stacking")
             base = None
             if model_type == "stacking":
-                base = getattr(self.model, "named_estimators_", {}).get("lgbm")
+                base = getattr(model, "named_estimators_", {}).get("lgbm")
             elif model_type == "lightgbm":
-                base = self.model
+                base = model
             if base is None:
                 return None
             try:
@@ -426,6 +431,8 @@ class PredictorService:
             )
         if rounds not in (3, 5):
             raise ValidationError("rounds debe ser 3 o 5.")
+
+        self._ensure_model()
 
         now = datetime.now()
         prob_forward, shap_forward = self._predict_order(
@@ -618,8 +625,9 @@ class PredictorService:
         key = (event_name, event_date)
 
         def compute() -> dict:
+            model = self._ensure_model()
             return compute_event_predictions(
-                self.fights, self.cache, self.model, self.feature_meta,
+                self.fights, self.cache, model, self.feature_meta,
                 event_name, event_date,
             )
 
@@ -637,8 +645,9 @@ class PredictorService:
         event_name = payload.get("event_name") or ""
 
         def compute() -> dict:
+            model = self._ensure_model()
             return compute_event_predictions(
-                self.fights, self.cache, self.model, self.feature_meta,
+                self.fights, self.cache, model, self.feature_meta,
                 event_name, event_date, event_fights=fights,
             )
 

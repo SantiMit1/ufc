@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import os
 import sys
-from contextlib import asynccontextmanager
+import threading
+from datetime import datetime
 from pathlib import Path
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from starlette.concurrency import run_in_threadpool
 
 try:
     from config import (
@@ -32,7 +32,12 @@ except ImportError:  # running with `uvicorn web.app:app` without an editable in
         WEIGHT_CLASSES,
     )
 
-from web.service import ConflictError, NotFoundError, PredictorService, ValidationError
+from web.errors import (
+    ConflictError,
+    ModelLoadError,
+    NotFoundError,
+    ValidationError,
+)
 
 FRONTEND_DIST = Path(BASE_DIR) / "frontend" / "dist"
 
@@ -51,53 +56,50 @@ def _path_from_env(var: str, default: Path) -> Path:
     return Path(value) if value else Path(default)
 
 
-def create_app(service: PredictorService | None = None) -> FastAPI:
-    @asynccontextmanager
-    async def lifespan(app: FastAPI):
-        svc = app.state.service
-        if not svc.loaded:
-            try:
-                await run_in_threadpool(svc.load)
-            except Exception as exc:
-                svc.load_error = str(exc)
-                print(f"[web] error al cargar datos/modelo: {exc}", file=sys.stderr)
-                print(
-                    "  Comprueba data/fights.json, data/fighters_cache.json y "
-                    "models/ufc_stacking_ensemble*.pkl; entrena con: ufc train",
-                    file=sys.stderr,
-                )
-        yield
+def ensure_service(request: Request):
+    """Return the loaded service, constructing/loading it lazily on first API use."""
+    app = request.app
+    svc = app.state.service
+    if svc is None:
+        with app.state.service_lock:
+            if app.state.service is None:
+                from web.service import PredictorService
 
+                app.state.service = PredictorService(
+                    fights_path=_path_from_env("UFC_WEB_FIGHTS_PATH", FIGHTS_PATH),
+                    cache_path=_path_from_env("UFC_WEB_CACHE_PATH", FIGHTERS_CACHE_PATH),
+                    model_path=_path_from_env("UFC_WEB_MODEL_PATH", MODEL_PATH),
+                    features_path=_path_from_env("UFC_WEB_FEATURES_PATH", FEATURE_COLS_PATH),
+                    upcoming_path=_path_from_env(
+                        "UFC_WEB_UPCOMING_PATH", FIGHTS_PATH.parent / "upcoming_event.json"
+                    ),
+                )
+            svc = app.state.service
+    if not svc.loaded:
+        try:
+            svc.ensure_loaded()
+        except Exception:
+            pass
+    if not svc.loaded:
+        detail = "Servicio no disponible"
+        if svc.load_error:
+            detail += f": {svc.load_error}"
+        raise HTTPException(status_code=503, detail=detail)
+    return svc
+
+
+def create_app(service=None) -> FastAPI:
     app = FastAPI(
         title="UFC Predictor",
         description="Predicciones, rankings Elo e historial de eventos del modelo UFC.",
         version="0.1.0",
-        lifespan=lifespan,
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
     )
-    app.state.service = service or PredictorService(
-        fights_path=_path_from_env("UFC_WEB_FIGHTS_PATH", FIGHTS_PATH),
-        cache_path=_path_from_env("UFC_WEB_CACHE_PATH", FIGHTERS_CACHE_PATH),
-        model_path=_path_from_env("UFC_WEB_MODEL_PATH", MODEL_PATH),
-        features_path=_path_from_env("UFC_WEB_FEATURES_PATH", FEATURE_COLS_PATH),
-        upcoming_path=_path_from_env(
-            "UFC_WEB_UPCOMING_PATH", FIGHTS_PATH.parent / "upcoming_event.json"
-        ),
-    )
-
-    @app.middleware("http")
-    async def require_loaded(request: Request, call_next):
-        path = request.url.path
-        if path.startswith("/api/") and path != "/api/health":
-            svc = request.app.state.service
-            if not svc.loaded:
-                detail = "Servicio no disponible"
-                if svc.load_error:
-                    detail += f": {svc.load_error}"
-                return JSONResponse(status_code=503, content={"detail": detail})
-        return await call_next(request)
+    app.state.service = service
+    app.state.started_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    app.state.service_lock = threading.Lock()
 
     @app.exception_handler(NotFoundError)
     async def not_found_handler(request: Request, exc: NotFoundError):
@@ -117,13 +119,30 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
             content={"detail": exc.message, "matches": exc.matches},
         )
 
+    @app.exception_handler(ModelLoadError)
+    async def model_load_handler(request: Request, exc: ModelLoadError):
+        return JSONResponse(status_code=503, content={"detail": str(exc)})
+
     @app.get("/api/health")
     def health(request: Request):
         svc = request.app.state.service
-        return JSONResponse(
-            status_code=200 if svc.loaded else 503,
-            content=svc.health(),
-        )
+        if svc is None:
+            return JSONResponse(
+                status_code=200,
+                content={
+                    "status": "idle",
+                    "loaded": False,
+                    "warmup_ok": False,
+                    "error": None,
+                    "fights": 0,
+                    "fighters": 0,
+                    "events": 0,
+                    "model_type": None,
+                    "started_at": request.app.state.started_at,
+                },
+            )
+        status_code = 503 if (not svc.loaded and svc.load_error) else 200
+        return JSONResponse(status_code=status_code, content=svc.health())
 
     @app.get("/api/fighters")
     def fighters(
@@ -131,7 +150,8 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         q: str = "",
         limit: int = Query(default=20, ge=1, le=50),
     ):
-        return {"items": request.app.state.service.search_fighters(q, limit)}
+        svc = ensure_service(request)
+        return {"items": svc.search_fighters(q, limit)}
 
     @app.get("/api/weight-classes")
     def weight_classes():
@@ -139,7 +159,8 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
 
     @app.post("/api/predict/fight")
     def predict_fight(payload: FightRequest, request: Request):
-        return request.app.state.service.predict_fight(
+        svc = ensure_service(request)
+        return svc.predict_fight(
             payload.fighter_a,
             payload.fighter_b,
             payload.weight_class,
@@ -155,7 +176,8 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         limit: int = Query(default=100, ge=1, le=2000),
         offset: int = Query(default=0, ge=0),
     ):
-        return request.app.state.service.list_events(q, limit, offset, history=False)
+        svc = ensure_service(request)
+        return svc.list_events(q, limit, offset, history=False)
 
     @app.get("/api/events/history")
     def event_history(
@@ -164,7 +186,8 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         limit: int = Query(default=100, ge=1, le=2000),
         offset: int = Query(default=0, ge=0),
     ):
-        return request.app.state.service.list_events(q, limit, offset, history=True)
+        svc = ensure_service(request)
+        return svc.list_events(q, limit, offset, history=True)
 
     @app.get("/api/events/history/detail")
     def event_history_detail(
@@ -172,7 +195,8 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         event: str = Query(min_length=1),
         date: str | None = None,
     ):
-        return request.app.state.service.predict_event(event, date, exact=True)
+        svc = ensure_service(request)
+        return svc.predict_event(event, date, exact=True)
 
     @app.get("/api/predict/event")
     def predict_event(
@@ -181,11 +205,13 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         date: str | None = None,
         exact: bool = False,
     ):
-        return request.app.state.service.predict_event(name, date, exact=exact)
+        svc = ensure_service(request)
+        return svc.predict_event(name, date, exact=exact)
 
     @app.get("/api/events/next")
     def next_event(request: Request):
-        return request.app.state.service.next_event()
+        svc = ensure_service(request)
+        return svc.next_event()
 
     @app.get("/api/rankings")
     def rankings(
@@ -194,19 +220,23 @@ def create_app(service: PredictorService | None = None) -> FastAPI:
         window: str = "2",
         min_fights: int = Query(default=3, ge=1, le=50),
     ):
-        return request.app.state.service.rankings(gender=gender, window=window, min_fights=min_fights)
+        svc = ensure_service(request)
+        return svc.rankings(gender=gender, window=window, min_fights=min_fights)
 
     @app.get("/api/fighter")
     def fighter(request: Request, name: str = Query(min_length=1)):
-        return request.app.state.service.fighter_profile(name)
+        svc = ensure_service(request)
+        return svc.fighter_profile(name)
 
     @app.get("/api/model")
     def model_info(request: Request):
-        return request.app.state.service.model_info()
+        svc = ensure_service(request)
+        return svc.model_info()
 
     @app.get("/api/model/feature-importance")
     def feature_importance(request: Request):
-        path = request.app.state.service.feature_importance_path()
+        svc = ensure_service(request)
+        path = svc.feature_importance_path()
         if path is None:
             return JSONResponse(status_code=404, content={"detail": "Gráfico no disponible"})
         return FileResponse(path, media_type="image/png")

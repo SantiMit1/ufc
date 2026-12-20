@@ -4,8 +4,6 @@ import json
 import sys
 from pathlib import Path
 
-import joblib
-
 # config is top-level module (package-dir = {"": "src"})
 try:
     from config import (
@@ -62,6 +60,8 @@ def get_events_path(args):
 
 
 def load_model_and_meta(model_path, features_path):
+    import joblib
+
     try:
         model = joblib.load(model_path)
     except FileNotFoundError:
