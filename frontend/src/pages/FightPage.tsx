@@ -88,7 +88,7 @@ export default function FightPage() {
   const [category, setCategory] = useState(searchParams.get('peso') ?? 'Lightweight')
   const [rounds, setRounds] = useState(initialRounds(searchParams.get('rounds')))
   const [ignoreAge, setIgnoreAge] = useState(false)
-  const [explain, setExplain] = useState(true)
+  const [explain, setExplain] = useState(false)
 
   useEffect(() => {
     setFighterA(searchParams.get('a') ?? '')
@@ -285,7 +285,7 @@ export default function FightPage() {
 
       {mutation.isPending && (
         <div className="card p-8">
-          <Spinner label="Calculando probabilidades y explicación…" />
+          <Spinner label={explain ? 'Calculando probabilidades y explicación…' : 'Calculando probabilidades…'} />
         </div>
       )}
 

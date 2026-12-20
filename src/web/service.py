@@ -387,27 +387,29 @@ class PredictorService:
             return self._shap_explainer
 
     def _predict_order(self, f1: str, f2: str, category: str, now: datetime,
-                       ignore_age: bool, explain: bool):
+                       ignore_age: bool):
         row = build_prediction_row(
             f1, f2, self.states, self.cache, now, category,
             self.priors, self.feature_meta, ignore_age=ignore_age,
         )
         prob = float(self.model.predict_proba(row)[0, 1])
-        shap_values = None
-        explainer = self._ensure_shap() if explain else None
-        if explainer is not None:
-            with self._lock, warnings.catch_warnings():
-                warnings.filterwarnings(
-                    "ignore",
-                    message="LightGBM binary classifier with TreeExplainer shap values output has changed",
-                )
-                values = explainer.shap_values(row)
-            if isinstance(values, list):
-                values = values[1][0]
-            else:
-                values = values[0]
-            shap_values = np.asarray(values, dtype=float)
-        return prob, shap_values
+        return prob, row
+
+    def _shap_values(self, row):
+        explainer = self._ensure_shap()
+        if explainer is None:
+            return None
+        with self._lock, warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message="LightGBM binary classifier with TreeExplainer shap values output has changed",
+            )
+            values = explainer.shap_values(row)
+        if isinstance(values, list):
+            values = values[1][0]
+        else:
+            values = values[0]
+        return np.asarray(values, dtype=float)
 
     def predict_fight(
         self,
@@ -435,11 +437,11 @@ class PredictorService:
         self._ensure_model()
 
         now = datetime.now()
-        prob_forward, shap_forward = self._predict_order(
-            fa, fb, canonical_category, now, ignore_age, explain
+        prob_forward, row_forward = self._predict_order(
+            fa, fb, canonical_category, now, ignore_age
         )
-        prob_reverse, shap_reverse = self._predict_order(
-            fb, fa, canonical_category, now, ignore_age, explain
+        prob_reverse, row_reverse = self._predict_order(
+            fb, fa, canonical_category, now, ignore_age
         )
         prob_a = (prob_forward + (1.0 - prob_reverse)) / 2.0
         prob_b = 1.0 - prob_a
@@ -461,7 +463,8 @@ class PredictorService:
 
         shap_out = []
         if explain:
-            shap_vector = shap_forward if prob_a >= prob_b else shap_reverse
+            chosen_row = row_forward if prob_a >= prob_b else row_reverse
+            shap_vector = self._shap_values(chosen_row)
             feature_names = self.feature_meta.get("feature_cols_final", [])
             if shap_vector is not None and len(feature_names) == len(shap_vector):
                 pairs = sorted(
